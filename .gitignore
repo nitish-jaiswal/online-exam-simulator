@@ -1,0 +1,53 @@
+# macOS
+.DS_Store
+
+# Editor/IDE
+.vscode/
+.idea/
+*.iml
+
+# Logs
+logs
+*.log
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Node / React
+node_modules/
+dist/
+.build/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Vite / React
+.vite
+/.turbo
+
+# Java / Spring Boot
+target/
+*.jar
+*.war
+.classpath
+.project
+.settings/
+*.keystore
+
+# Maven / Gradle wrappers (optional)
+.mvn/
+.gradle/
+gradle-wrapper.jar
+
+# OS generated files
+Thumbs.db
+
+# Optional: intellij caches etc
+.idea/
+out/
+
+# Misc
+coverage/
