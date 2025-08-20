@@ -1,0 +1,32 @@
+/* File: src/index.css */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles for better accessibility and UX */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+
+  /* Focus styles for better accessibility */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-600;
+  }
+}
+
+/* Custom component styles */
+@layer components {
+  .form-error {
+    @apply text-red-600 text-sm mt-1 block;
+  }
+  
+  .form-success {
+    @apply text-green-600 text-sm mt-1 block;
+  }
+}
