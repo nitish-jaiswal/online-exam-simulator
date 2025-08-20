@@ -1,13 +1,13 @@
-package com.example.backend.moduleCandidateRegistration.controller;
+package com.efe.examSimulator.moduleCandidateRegistration.controller;
 
-import com.example.backend.moduleCandidateRegistration.dto.ApiResponse;
-import com.example.backend.moduleCandidateRegistration.dto.LoginRequest;
-import com.example.backend.moduleCandidateRegistration.dto.LoginResponse;
-import com.example.backend.moduleCandidateRegistration.dto.RegisterRequest;
-import com.example.backend.moduleCandidateRegistration.model.Candidate;
-import com.example.backend.moduleCandidateRegistration.repository.CandidateRepository;
-import com.example.backend.moduleCandidateRegistration.service.CandidateService;
-import com.example.backend.moduleCandidateRegistration.util.JwtUtil;
+import com.efe.examSimulator.moduleCandidateRegistration.dto.ApiResponse;
+import com.efe.examSimulator.moduleCandidateRegistration.dto.LoginRequest;
+import com.efe.examSimulator.moduleCandidateRegistration.dto.LoginResponse;
+import com.efe.examSimulator.moduleCandidateRegistration.dto.RegisterRequest;
+import com.efe.examSimulator.moduleCandidateRegistration.model.Candidate;
+import com.efe.examSimulator.moduleCandidateRegistration.repository.CandidateRepository;
+import com.efe.examSimulator.moduleCandidateRegistration.service.CandidateService;
+import com.efe.examSimulator.moduleCandidateRegistration.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

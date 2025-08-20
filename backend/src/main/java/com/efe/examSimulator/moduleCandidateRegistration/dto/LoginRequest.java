@@ -1,4 +1,4 @@
-package com.example.backend.moduleCandidateRegistration.dto;
+package com.efe.examSimulator.moduleCandidateRegistration.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
