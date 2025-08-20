@@ -1,11 +1,21 @@
 package com.example.backend.controller;
 
 import com.example.backend.dto.ApiResponse;
+import com.example.backend.dto.LoginRequest;
+import com.example.backend.dto.LoginResponse;
 import com.example.backend.dto.RegisterRequest;
+import com.example.backend.model.Candidate;
+import com.example.backend.repository.CandidateRepository;
 import com.example.backend.service.CandidateService;
+import com.example.backend.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -23,5 +33,30 @@ public class CandidateController {
         }
 
         return ResponseEntity.status(201).body(response);
+    }
+
+    @Autowired
+    CandidateRepository candidateRepository;
+    JwtUtil jwtUtil = new JwtUtil();
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) {
+        Candidate candidate = candidateRepository.findByEmail(request.getEmail())
+                .orElse(null);
+        System.out.println("hello  -> "+candidate);
+        if (candidate == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(new LoginResponse("Invalid email or password", null));
+        }
+        System.out.println("hello2  -> "+candidate);
+        if (!passwordEncoder.matches(request.getPassword(), candidate.getPassword())) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(new LoginResponse("Invalid email or password", null));
+        }
+
+        System.out.println("hello3  -> "+candidate);
+        String token = jwtUtil.generateToken(candidate.getEmail());
+
+        return ResponseEntity.ok(new LoginResponse("Login successful", token));
     }
 }

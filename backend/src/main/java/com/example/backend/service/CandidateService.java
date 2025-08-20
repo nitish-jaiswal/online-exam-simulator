@@ -1,12 +1,17 @@
 package com.example.backend.service;
 
 import com.example.backend.dto.ApiResponse;
+import com.example.backend.dto.LoginRequest;
+import com.example.backend.dto.LoginResponse;
 import com.example.backend.dto.RegisterRequest;
 import com.example.backend.model.Candidate;
 import com.example.backend.repository.CandidateRepository;
+import com.example.backend.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class CandidateService {
@@ -33,5 +38,17 @@ public class CandidateService {
         candidateRepository.save(candidate);
 
         return new ApiResponse("Registration successful");
+    }
+    JwtUtil jwtUtil = new JwtUtil();
+    public LoginResponse login(LoginRequest request) {
+        Candidate candidate = candidateRepository.findByEmail(request.getEmail())
+                .orElse(null);
+
+        if (candidate == null || !passwordEncoder.matches(request.getPassword(), candidate.getPassword())) {
+            return new LoginResponse("Invalid email or password", null);
+        }
+
+        String token = jwtUtil.generateToken(candidate.getEmail());
+        return new LoginResponse("Login successful", token);
     }
 }
