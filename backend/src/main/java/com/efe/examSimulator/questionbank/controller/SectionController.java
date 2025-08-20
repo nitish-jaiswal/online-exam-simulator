@@ -10,6 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/sections")
+@CrossOrigin(origins = "*")
 public class SectionController {
 
     @Autowired

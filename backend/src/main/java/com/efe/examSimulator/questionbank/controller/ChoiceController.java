@@ -10,6 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/choices")
+@CrossOrigin(origins = "*")
 public class ChoiceController {
 
     @Autowired
