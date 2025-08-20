@@ -1,17 +1,15 @@
-package com.example.backend.service;
+package com.example.backend.moduleCandidateRegistration.service;
 
-import com.example.backend.dto.ApiResponse;
-import com.example.backend.dto.LoginRequest;
-import com.example.backend.dto.LoginResponse;
-import com.example.backend.dto.RegisterRequest;
-import com.example.backend.model.Candidate;
-import com.example.backend.repository.CandidateRepository;
-import com.example.backend.util.JwtUtil;
+import com.example.backend.moduleCandidateRegistration.dto.ApiResponse;
+import com.example.backend.moduleCandidateRegistration.dto.LoginRequest;
+import com.example.backend.moduleCandidateRegistration.dto.LoginResponse;
+import com.example.backend.moduleCandidateRegistration.dto.RegisterRequest;
+import com.example.backend.moduleCandidateRegistration.model.Candidate;
+import com.example.backend.moduleCandidateRegistration.repository.CandidateRepository;
+import com.example.backend.moduleCandidateRegistration.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 public class CandidateService {

@@ -1,4 +1,4 @@
-package com.example.backend.model;
+package com.example.backend.moduleCandidateRegistration.model;
 
 import jakarta.persistence.*;
 import lombok.*;

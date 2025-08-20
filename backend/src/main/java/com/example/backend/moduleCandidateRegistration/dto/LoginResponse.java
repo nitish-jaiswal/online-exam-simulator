@@ -1,6 +1,5 @@
-package com.example.backend.dto;
+package com.example.backend.moduleCandidateRegistration.dto;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;

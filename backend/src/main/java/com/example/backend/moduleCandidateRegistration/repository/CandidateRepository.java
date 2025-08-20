@@ -1,6 +1,6 @@
-package com.example.backend.repository;
+package com.example.backend.moduleCandidateRegistration.repository;
 
-import com.example.backend.model.Candidate;
+import com.example.backend.moduleCandidateRegistration.model.Candidate;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

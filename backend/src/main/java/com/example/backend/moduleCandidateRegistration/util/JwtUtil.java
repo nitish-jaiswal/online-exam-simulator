@@ -1,4 +1,4 @@
-package com.example.backend.util;
+package com.example.backend.moduleCandidateRegistration.util;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
