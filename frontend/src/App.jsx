@@ -18,7 +18,7 @@ export default function App() {
         <Link to="/question-bank">Question Bank</Link>
         <Link to="/registration">Registration</Link>
         <Link to="/exam">Exam</Link>
-        <Link to="/results-summarizing" className="text-blue-600 hover:underline">Results Summarizing</Link>
+        <Link to="/results-summarizing" className="text-blue-600 hover:underline">Results Summary</Link>
       </nav>
 
       <Routes>
