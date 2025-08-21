@@ -82,7 +82,7 @@ CREATE TABLE Candidate_Exams (
     exam_id INT,
     start_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     end_time TIMESTAMP,
-    status ENUM('Started', 'Completed', 'Expired') DEFAULT 'Started',
+    status ENUM('Started', 'Completed', 'Pending') DEFAULT 'Pending',
     total_score INT,
     FOREIGN KEY (candidate_id) REFERENCES Candidates(candidate_id),
     FOREIGN KEY (exam_id) REFERENCES Exams(exam_id)
