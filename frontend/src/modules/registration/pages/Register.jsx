@@ -44,7 +44,7 @@ const Register = () => {
   };
 
   const handleGoToLogin = () => {
-    navigate('/login');
+    navigate('/registration/login');
   };
 
   if (submitSuccess) {
@@ -165,7 +165,7 @@ const Register = () => {
           <p className="text-sm text-gray-600">
             Already have an account?{' '}
             <Link
-              to="/login"
+              to="/registration/login"
               className="font-medium text-primary-600 hover:text-primary-500 focus:outline-none focus:underline"
             >
               Sign in here
