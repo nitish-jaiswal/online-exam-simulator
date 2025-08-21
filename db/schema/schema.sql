@@ -34,7 +34,6 @@ CREATE TABLE Questions (
     section_id INT,
     question_text TEXT NOT NULL,
     marks INT DEFAULT 1,
-    correct_answer VARCHAR(255) NOT NULL,
     question_type ENUM('MCQ', 'True/False', 'Short Answer') DEFAULT 'MCQ',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -83,7 +82,7 @@ CREATE TABLE Candidate_Exams (
     exam_id INT,
     start_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     end_time TIMESTAMP,
-    status ENUM('Started', 'Completed', 'Expired') DEFAULT 'Started',
+    status ENUM('Started', 'Completed', 'Pending') DEFAULT 'Pending',
     total_score INT,
     FOREIGN KEY (candidate_id) REFERENCES Candidates(candidate_id),
     FOREIGN KEY (exam_id) REFERENCES Exams(exam_id)
