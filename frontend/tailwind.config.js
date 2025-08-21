@@ -1,11 +1,8 @@
-// File: tailwind.config.js
-/** @type {import('tailwindcss').Config} */
+// frontend/tailwind.config.js
 export default {
   content: [
     "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",             
-    "./registration/src/**/*.{js,ts,jsx,tsx}",
-    "./question-bank/src/**/*.{js,ts,jsx,tsx}"
+    "./src/**/*.{js,jsx,ts,tsx}",
   ],
   theme: {
     extend: {
