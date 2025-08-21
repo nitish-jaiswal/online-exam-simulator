@@ -6,8 +6,8 @@ import com.efe.examSimulator.questionbank.entity.QuestionType;
 import java.util.List;
 
 public interface QuestionService {
-    Question createQuestion(Integer sectionId, String questionText, Integer marks, String correctAnswer, QuestionType questionType);
-    Question updateQuestion(Integer questionId, String questionText, Integer marks, String correctAnswer, QuestionType questionType);
+    Question createQuestion(Integer sectionId, String questionText, Integer marks, QuestionType questionType);
+    Question updateQuestion(Integer questionId, String questionText, Integer marks, QuestionType questionType);
     List<Question> getQuestionsBySection(Integer sectionId);
     void deleteQuestion(Integer questionId);
 }

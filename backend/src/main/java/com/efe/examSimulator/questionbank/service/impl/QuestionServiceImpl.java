@@ -22,7 +22,7 @@ public class QuestionServiceImpl implements QuestionService {
 
     @Override
     @Transactional
-    public Question createQuestion(Integer sectionId, String questionText, Integer marks, String correctAnswer, QuestionType questionType) {
+    public Question createQuestion(Integer sectionId, String questionText, Integer marks, QuestionType questionType) {
         var section = sectionRepository.findById(sectionId)
                 .orElseThrow(() -> new IllegalArgumentException("Section not found"));
 
@@ -30,7 +30,6 @@ public class QuestionServiceImpl implements QuestionService {
         question.setSection(section);
         question.setQuestionText(questionText);
         question.setMarks(marks);
-        question.setCorrectAnswer(correctAnswer);
         question.setQuestionType(questionType);
 
         return questionRepository.save(question);
@@ -38,13 +37,12 @@ public class QuestionServiceImpl implements QuestionService {
 
     @Override
     @Transactional
-    public Question updateQuestion(Integer questionId, String questionText, Integer marks, String correctAnswer, QuestionType questionType) {
+    public Question updateQuestion(Integer questionId, String questionText, Integer marks, QuestionType questionType) {
         Question question = questionRepository.findById(questionId)
                 .orElseThrow(() -> new IllegalArgumentException("Question not found"));
 
         question.setQuestionText(questionText);
         question.setMarks(marks);
-        question.setCorrectAnswer(correctAnswer);
         question.setQuestionType(questionType);
 
         return questionRepository.save(question);
