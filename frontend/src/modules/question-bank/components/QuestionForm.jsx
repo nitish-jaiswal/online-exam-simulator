@@ -11,7 +11,6 @@ export default function QuestionForm({ sectionId, onNext }) {
     },
       questionText: text,
       marks: 1,
-      correctAnswer:"XX",
       questionType: "MCQ"
     });
     onNext(res.data.questionId);

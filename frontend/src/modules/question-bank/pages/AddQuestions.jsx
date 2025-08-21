@@ -1,5 +1,5 @@
 import { useState } from "react";
-import SectionSelector from "../components/SectionSelector";
+import SectionSelector from "../components/SectionForm";
 import QuestionForm from "../components/QuestionForm";
 import ChoicesForm from "../components/ChoicesForm";
 

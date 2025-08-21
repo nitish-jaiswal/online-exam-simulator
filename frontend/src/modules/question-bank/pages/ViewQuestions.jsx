@@ -1,62 +1,99 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import QuestionCard from "../components/QuestionCard";
+import ControlsBar from "../components/ControlsBar";
 
 export default function ViewQuestions() {
   const [questions, setQuestions] = useState([]);
+  const [sections, setSections] = useState([]);
+  const [search, setSearch] = useState("");
+  const [sortBy, setSortBy] = useState("asc");
+  const [selectedSections, setSelectedSections] = useState([]);
+
+  const fetchData = async () => {
+    try {
+      const sectionsRes = await axios.get("http://localhost:8080/sections");
+      const sectionsData = sectionsRes.data;
+      setSections(sectionsData);
+
+      const all = [];
+      for (let s of sectionsData) {
+        const qsRes = await axios.get(
+          `http://localhost:8080/questions/section/${s.sectionId}`
+        );
+        const qs = qsRes.data;
+        for (let q of qs) {
+          const choicesRes = await axios.get(
+            `http://localhost:8080/choices/question/${q.questionId}`
+          );
+          const choices = choicesRes.data;
+          all.push({ ...q, section: s.sectionName, choices });
+        }
+      }
+      setQuestions(all);
+    } catch (err) {
+      console.error("Error fetching questions:", err);
+    }
+  };
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const sectionsRes = await axios.get("http://localhost:8080/sections");
-        const sections = sectionsRes.data;
-        const all = [];
-
-        for (let s of sections) {
-          // ✅ FIX: get questions for a section
-          const qsRes = await axios.get(
-            `http://localhost:8080/questions/section/${s.sectionId}`
-          );
-          const qs = qsRes.data;
-
-          for (let q of qs) {
-            // ✅ FIX: get choices for a question
-            const choicesRes = await axios.get(
-              `http://localhost:8080/choices/question/${q.questionId}`
-            );
-            const choices = choicesRes.data;
-
-            all.push({ ...q, section: s.sectionName, choices });
-          }
-        }
-
-        setQuestions(all);
-      } catch (err) {
-        console.error("Error fetching questions:", err);
-      }
-    };
-
     fetchData();
   }, []);
 
+  const handleDelete = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this question?")) return;
+    await axios.delete(`http://localhost:8080/questions/${id}`);
+    setQuestions(questions.filter((q) => q.questionId !== id));
+  };
+
+  const handleEdit = async (q) => {
+    const newText = prompt("Edit question text:", q.questionText);
+    if (!newText) return;
+    const updated = {
+      questionText: newText,
+      marks: q.marks,
+      questionType: q.questionType,
+    };
+    await axios.put(`http://localhost:8080/questions/${q.questionId}`, updated);
+    fetchData();
+  };
+
+  // Filtering + Sorting
+  const filtered = questions
+    .filter((q) =>
+      q.questionText.toLowerCase().includes(search.toLowerCase())
+    )
+    .filter((q) =>
+      selectedSections.length === 0 ? true : selectedSections.includes(q.section)
+    )
+    .sort((a, b) =>
+      sortBy === "asc"
+        ? a.questionText.localeCompare(b.questionText)
+        : b.questionText.localeCompare(a.questionText)
+    );
+
   return (
-    <div>
+    <div className="p-6">
       <h1 className="text-2xl font-bold mb-6">View Questions</h1>
-      <div className="space-y-6">
-        {questions.map((q) => (
-          <div key={q.questionId} className="border p-4 rounded">
-            <h2 className="font-semibold">{q.questionText}</h2>
-            <p className="text-sm text-gray-600">Section: {q.section}</p>
-            <ul className="list-disc ml-6">
-              {q.choices.map((c) => (
-                <li
-                  key={c.choiceId}
-                  className={c.isCorrect ? "text-green-600 font-bold" : ""}
-                >
-                  {c.choiceText}
-                </li>
-              ))}
-            </ul>
-          </div>
+
+      <ControlsBar
+        search={search}
+        setSearch={setSearch}
+        sortBy={sortBy}
+        setSortBy={setSortBy}
+        sections={sections}
+        selectedSections={selectedSections}
+        setSelectedSections={setSelectedSections}
+      />
+
+      <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        {filtered.map((q) => (
+          <QuestionCard
+            key={q.questionId}
+            question={q}
+            onEdit={handleEdit}
+            onDelete={handleDelete}
+          />
         ))}
       </div>
     </div>
