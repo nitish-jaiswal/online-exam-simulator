@@ -1,5 +1,5 @@
 import { useState } from "react";
-import SectionSelector from "../components/SectionForm";
+import SectionForm from "../components/SectionForm";
 import QuestionForm from "../components/QuestionForm";
 import ChoicesForm from "../components/ChoicesForm";
 
@@ -12,10 +12,10 @@ export default function AddQuestions() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-2xl font-bold mb-6">Add Questions</h1>
+      <h1 className="text-2xl font-bold mb-6">Enter Questions</h1>
 
       {step === 1 && (
-        <SectionSelector
+        <SectionForm
           onNext={(id) => {
             console.log("Selected Section:", id);
             setSectionId(id);

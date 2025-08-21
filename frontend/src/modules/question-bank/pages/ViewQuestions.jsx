@@ -74,7 +74,7 @@ export default function ViewQuestions() {
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-6">View Questions</h1>
+      <h1 className="text-2xl font-bold mb-6">Question Bank</h1>
 
       <ControlsBar
         search={search}

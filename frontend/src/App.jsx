@@ -7,7 +7,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <nav style={{ display: "flex", gap: "1rem", padding: "1rem", background: "#f8f9fa" }}>
-        <Link to="/question-bank">Question Bank</Link>
+        {/* <Link to="/question-bank">Question Bank</Link> */}
         <Link to="/registration">Registration</Link>
         <Link to="/results-summarizing" className="text-blue-600 hover:underline">Results Summarizing</Link>
 
@@ -21,3 +21,5 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
+
