@@ -11,6 +11,7 @@ public interface ResultsRepository extends JpaRepository<Results, Long> {
 
     @Query(value = """
         SELECT 
+            c.candidate_id AS candidateId,
             c.first_name AS firstName,
             c.last_name AS lastName,
             c.email AS email,

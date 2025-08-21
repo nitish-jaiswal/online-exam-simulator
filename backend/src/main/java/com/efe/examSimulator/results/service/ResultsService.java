@@ -20,6 +20,7 @@ public class ResultsService {
 
         return projections.stream()
                 .map(p -> new FetchResults(
+                        p.getCandidateId(),
                         p.getFirstName(),
                         p.getLastName(),
                         p.getEmail(),

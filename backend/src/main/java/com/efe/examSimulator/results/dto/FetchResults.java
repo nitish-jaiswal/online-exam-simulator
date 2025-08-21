@@ -10,6 +10,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class FetchResults {
+    private Integer candidateId;
     private String firstName;
     private String lastName;
     private String email;
