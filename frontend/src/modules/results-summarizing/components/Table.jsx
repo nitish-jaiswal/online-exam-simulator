@@ -10,6 +10,7 @@ export default function Table({ results }) {
             <th className="border px-6 py-3 text-left text-sm font-medium text-gray-700">Email</th>
             <th className="border px-6 py-3 text-left text-sm font-medium text-gray-700">Exam Name</th>
             <th className="border px-6 py-3 text-left text-sm font-medium text-gray-700">Marks</th>
+            <th className="border px-6 py-3 text-left text-sm font-medium text-gray-700">Total Marks</th> 
           </tr>
       </thead>
       <tbody>
@@ -20,6 +21,7 @@ export default function Table({ results }) {
               <td className="border px-6 py-3 text-sm font-medium text-gray-700">{result.email}</td>
               <td className="border px-6 py-3 text-sm font-medium text-gray-700">{result.examName}</td>
               <td className="border px-6 py-3 text-sm font-medium text-gray-700">{result.totalScore}</td>
+              <td className="border px-6 py-3 text-sm font-medium text-gray-700">{100}</td> 
           </tr>
         ))}
       </tbody>
