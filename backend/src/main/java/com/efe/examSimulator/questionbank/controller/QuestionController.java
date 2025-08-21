@@ -21,7 +21,6 @@ public class QuestionController {
                 request.getSection().getSectionId(),
                 request.getQuestionText(),
                 request.getMarks(),
-                request.getCorrectAnswer(),
                 request.getQuestionType()
         );
         return ResponseEntity.ok(createdQuestion);
@@ -34,7 +33,6 @@ public class QuestionController {
                 questionId,
                 question.getQuestionText(),
                 question.getMarks(),
-                question.getCorrectAnswer(),
                 question.getQuestionType()
         );
         return ResponseEntity.ok(updatedQuestion);

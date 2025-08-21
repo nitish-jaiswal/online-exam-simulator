@@ -25,9 +25,6 @@ public class Question {
     @Column(nullable = false)
     private Integer marks;
 
-    @Column(nullable = false)
-    private String correctAnswer;
-
     @Enumerated(EnumType.STRING)
     private QuestionType questionType;
 
@@ -65,14 +62,6 @@ public class Question {
 
     public void setMarks(Integer marks) {
         this.marks = marks;
-    }
-
-    public String getCorrectAnswer() {
-        return correctAnswer;
-    }
-
-    public void setCorrectAnswer(String correctAnswer) {
-        this.correctAnswer = correctAnswer;
     }
 
     public QuestionType getQuestionType() {

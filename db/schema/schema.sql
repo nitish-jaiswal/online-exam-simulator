@@ -34,7 +34,6 @@ CREATE TABLE Questions (
     section_id INT,
     question_text TEXT NOT NULL,
     marks INT DEFAULT 1,
-    correct_answer VARCHAR(255) NOT NULL,
     question_type ENUM('MCQ', 'True/False', 'Short Answer') DEFAULT 'MCQ',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
