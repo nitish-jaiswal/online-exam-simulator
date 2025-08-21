@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
-export default function SectionSelector({ onNext }) {
+export default function SectionForm({ onNext }) {
   const [sections, setSections] = useState([]);
   const [newSection, setNewSection] = useState("");
   const [selected, setSelected] = useState("");
