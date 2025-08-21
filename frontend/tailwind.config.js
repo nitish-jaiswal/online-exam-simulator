@@ -3,7 +3,9 @@
 export default {
   content: [
     "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    "./src/**/*.{js,ts,jsx,tsx}",             
+    "./registration/src/**/*.{js,ts,jsx,tsx}",
+    "./question-bank/src/**/*.{js,ts,jsx,tsx}"
   ],
   theme: {
     extend: {

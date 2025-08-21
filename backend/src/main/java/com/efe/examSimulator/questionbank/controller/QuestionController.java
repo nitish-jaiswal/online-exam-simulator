@@ -10,6 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/questions")
+@CrossOrigin(origins = "*")
 public class QuestionController {
 
     @Autowired
