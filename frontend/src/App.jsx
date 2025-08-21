@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Link, Navigate } from "react-router-dom";
 import QuestionBankApp from "./modules/question-bank/App.jsx";
 import RegistrationApp from "./modules/registration/App.jsx";
 import ExamApp from "./modules/exam/App.jsx";
+import ResultsSummarizingApp from "./modules/results-summarizing/App.jsx";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Link to="/question-bank">Question Bank</Link>
         <Link to="/registration">Registration</Link>
         <Link to="/exam">Exam</Link>
+        <Link to="/results-summarizing" className="text-blue-600 hover:underline">Results Summarizing</Link>
       </nav>
 
       <Routes>
@@ -25,7 +27,10 @@ export default function App() {
         <Route path="/registration/*" element={<RegistrationApp />} />
         <Route path="/exam/*" element={<ExamApp />} />
         <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/results-summarizing/*" element={<ResultsSummarizingApp />} />
       </Routes>
     </BrowserRouter>
   );
 }
+
+
