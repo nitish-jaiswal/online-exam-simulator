@@ -3,46 +3,46 @@ import Table from "../components/Table";
 import SearchBar from "../components/SearchBar";
 
 const mockResults = [
-  { candidate_id: 1, first_name: "John", last_name: "Doe", email: "john.doe@example.com", total_score: 85, exam_name: "Math Exam" },
-  { candidate_id: 2, first_name: "Jane", last_name: "Smith", email: "jane.smith@example.com", total_score: 78, exam_name: "Science Exam" },
-  { candidate_id: 3, first_name: "Alice", last_name: "Johnson", email: "alice.johnson@example.com", total_score: 92, exam_name: "History Exam" },
-  { candidate_id: 4, first_name: "Bob", last_name: "Brown", email: "bob.brown@example.com", total_score: 65, exam_name: "Math Exam" },
-  { candidate_id: 5, first_name: "Charlie", last_name: "Davis", email: "charlie.davis@example.com", total_score: 75, exam_name: "Literature Exam" },
-  { candidate_id: 6, first_name: "David", last_name: "Williams", email: "david.williams@example.com", total_score: 88, exam_name: "History Exam" },
-  { candidate_id: 7, first_name: "Eve", last_name: "Martinez", email: "eve.martinez@example.com", total_score: 65, exam_name: "Science Exam" },
-  { candidate_id: 8, first_name: "Frank", last_name: "Hernandez", email: "frank.hernandez@example.com", total_score: 72, exam_name: "Math Exam" },
-  { candidate_id: 9, first_name: "Grace", last_name: "Lopez", email: "grace.lopez@example.com", total_score: 90, exam_name: "Literature Exam" },
-  { candidate_id: 10, first_name: "Hannah", last_name: "Gonzalez", email: "hannah.gonzalez@example.com", total_score: 80, exam_name: "Science Exam" },
-  { candidate_id: 11, first_name: "Isaac", last_name: "Wilson", email: "isaac.wilson@example.com", total_score: 60, exam_name: "Math Exam" },
-  { candidate_id: 12, first_name: "Jack", last_name: "Moore", email: "jack.moore@example.com", total_score: 98, exam_name: "Literature Exam" },
-  { candidate_id: 13, first_name: "Kathy", last_name: "Taylor", email: "kathy.taylor@example.com", total_score: 55, exam_name: "Science Exam" },
-  { candidate_id: 14, first_name: "Liam", last_name: "Anderson", email: "liam.anderson@example.com", total_score: 85, exam_name: "History Exam" },
-  { candidate_id: 15, first_name: "Mona", last_name: "Thomas", email: "mona.thomas@example.com", total_score: 93, exam_name: "Math Exam" },
-  { candidate_id: 16, first_name: "Nina", last_name: "Jackson", email: "nina.jackson@example.com", total_score: 70, exam_name: "Literature Exam" },
-  { candidate_id: 17, first_name: "Oscar", last_name: "White", email: "oscar.white@example.com", total_score: 78, exam_name: "Science Exam" },
-  { candidate_id: 18, first_name: "Paul", last_name: "Clark", email: "paul.clark@example.com", total_score: 82, exam_name: "Math Exam" },
-  { candidate_id: 19, first_name: "Quincy", last_name: "Rodriguez", email: "quincy.rodriguez@example.com", total_score: 91, exam_name: "Literature Exam" },
-  { candidate_id: 20, first_name: "Rita", last_name: "Lewis", email: "rita.lewis@example.com", total_score: 67, exam_name: "History Exam" },
-  { candidate_id: 21, first_name: "Steve", last_name: "Adams", email: "steve.adams@example.com", total_score: 88, exam_name: "Math Exam" },
-  { candidate_id: 22, first_name: "Tina", last_name: "Baker", email: "tina.baker@example.com", total_score: 74, exam_name: "Literature Exam" },
-  { candidate_id: 23, first_name: "Uma", last_name: "Campbell", email: "uma.campbell@example.com", total_score: 92, exam_name: "History Exam" },
-  { candidate_id: 24, first_name: "Vince", last_name: "Davis", email: "vince.davis@example.com", total_score: 77, exam_name: "Math Exam" },
-  { candidate_id: 25, first_name: "Wendy", last_name: "Evans", email: "wendy.evans@example.com", total_score: 84, exam_name: "Science Exam" },
-  { candidate_id: 26, first_name: "Xander", last_name: "Foster", email: "xander.foster@example.com", total_score: 91, exam_name: "Literature Exam" },
-  { candidate_id: 27, first_name: "Yara", last_name: "Gray", email: "yara.gray@example.com", total_score: 82, exam_name: "History Exam" },
-  { candidate_id: 28, first_name: "Zane", last_name: "Harris", email: "zane.harris@example.com", total_score: 79, exam_name: "Math Exam" },
-  { candidate_id: 29, first_name: "Abby", last_name: "Irwin", email: "abby.irwin@example.com", total_score: 66, exam_name: "Science Exam" },
-  { candidate_id: 30, first_name: "Ben", last_name: "Johnson", email: "ben.johnson@example.com", total_score: 93, exam_name: "Literature Exam" },
-  { candidate_id: 31, first_name: "Chloe", last_name: "King", email: "chloe.king@example.com", total_score: 78, exam_name: "History Exam" },
-  { candidate_id: 32, first_name: "Dylan", last_name: "Lee", email: "dylan.lee@example.com", total_score: 85, exam_name: "Math Exam" },
-  { candidate_id: 33, first_name: "Eva", last_name: "Morris", email: "eva.morris@example.com", total_score: 95, exam_name: "Science Exam" },
-  { candidate_id: 34, first_name: "Felix", last_name: "Nguyen", email: "felix.nguyen@example.com", total_score: 81, exam_name: "Literature Exam" },
-  { candidate_id: 35, first_name: "Grace", last_name: "O'Connor", email: "grace.oconnor@example.com", total_score: 88, exam_name: "History Exam" },
-  { candidate_id: 36, first_name: "Hugh", last_name: "Parker", email: "hugh.parker@example.com", total_score: 79, exam_name: "Math Exam" },
-  { candidate_id: 37, first_name: "Isla", last_name: "Quinn", email: "isla.quinn@example.com", total_score: 92, exam_name: "Science Exam" },
-  { candidate_id: 38, first_name: "Jack", last_name: "Reed", email: "jack.reed@example.com", total_score: 83, exam_name: "Literature Exam" },
-  { candidate_id: 39, first_name: "Kara", last_name: "Scott", email: "kara.scott@example.com", total_score: 70, exam_name: "History Exam" },
-  { candidate_id: 40, first_name: "Liam", last_name: "Taylor", email: "liam.taylor@example.com", total_score: 86, exam_name: "Math Exam" },
+  { candidate_id: 1, firstName: "John", lastName: "Doe", email: "john.doe@example.com", totalScore: 85, examName: "Math Exam" },
+  { candidate_id: 2, firstName: "Jane", lastName: "Smith", email: "jane.smith@example.com", totalScore: 78, examName: "Science Exam" },
+  { candidate_id: 3, firstName: "Alice", lastName: "Johnson", email: "alice.johnson@example.com", totalScore: 92, examName: "History Exam" },
+  { candidate_id: 4, firstName: "Bob", lastName: "Brown", email: "bob.brown@example.com", totalScore: 65, examName: "Math Exam" },
+  { candidate_id: 5, firstName: "Charlie", lastName: "Davis", email: "charlie.davis@example.com", totalScore: 75, examName: "Literature Exam" },
+  { candidate_id: 6, firstName: "David", lastName: "Williams", email: "david.williams@example.com", totalScore: 88, examName: "History Exam" },
+  { candidate_id: 7, firstName: "Eve", lastName: "Martinez", email: "eve.martinez@example.com", totalScore: 65, examName: "Science Exam" },
+  { candidate_id: 8, firstName: "Frank", lastName: "Hernandez", email: "frank.hernandez@example.com", totalScore: 72, examName: "Math Exam" },
+  { candidate_id: 9, firstName: "Grace", lastName: "Lopez", email: "grace.lopez@example.com", totalScore: 90, examName: "Literature Exam" },
+  { candidate_id: 10, firstName: "Hannah", lastName: "Gonzalez", email: "hannah.gonzalez@example.com", totalScore: 80, examName: "Science Exam" },
+  { candidate_id: 11, firstName: "Isaac", lastName: "Wilson", email: "isaac.wilson@example.com", totalScore: 60, examName: "Math Exam" },
+  { candidate_id: 12, firstName: "Jack", lastName: "Moore", email: "jack.moore@example.com", totalScore: 98, examName: "Literature Exam" },
+  { candidate_id: 13, firstName: "Kathy", lastName: "Taylor", email: "kathy.taylor@example.com", totalScore: 55, examName: "Science Exam" },
+  { candidate_id: 14, firstName: "Liam", lastName: "Anderson", email: "liam.anderson@example.com", totalScore: 85, examName: "History Exam" },
+  { candidate_id: 15, firstName: "Mona", lastName: "Thomas", email: "mona.thomas@example.com", totalScore: 93, examName: "Math Exam" },
+  { candidate_id: 16, firstName: "Nina", lastName: "Jackson", email: "nina.jackson@example.com", totalScore: 70, examName: "Literature Exam" },
+  { candidate_id: 17, firstName: "Oscar", lastName: "White", email: "oscar.white@example.com", totalScore: 78, examName: "Science Exam" },
+  { candidate_id: 18, firstName: "Paul", lastName: "Clark", email: "paul.clark@example.com", totalScore: 82, examName: "Math Exam" },
+  { candidate_id: 19, firstName: "Quincy", lastName: "Rodriguez", email: "quincy.rodriguez@example.com", totalScore: 91, examName: "Literature Exam" },
+  { candidate_id: 20, firstName: "Rita", lastName: "Lewis", email: "rita.lewis@example.com", totalScore: 67, examName: "History Exam" },
+  { candidate_id: 21, firstName: "Steve", lastName: "Adams", email: "steve.adams@example.com", totalScore: 88, examName: "Math Exam" },
+  { candidate_id: 22, firstName: "Tina", lastName: "Baker", email: "tina.baker@example.com", totalScore: 74, examName: "Literature Exam" },
+  { candidate_id: 23, firstName: "Uma", lastName: "Campbell", email: "uma.campbell@example.com", totalScore: 92, examName: "History Exam" },
+  { candidate_id: 24, firstName: "Vince", lastName: "Davis", email: "vince.davis@example.com", totalScore: 77, examName: "Math Exam" },
+  { candidate_id: 25, firstName: "Wendy", lastName: "Evans", email: "wendy.evans@example.com", totalScore: 84, examName: "Science Exam" },
+  { candidate_id: 26, firstName: "Xander", lastName: "Foster", email: "xander.foster@example.com", totalScore: 91, examName: "Literature Exam" },
+  { candidate_id: 27, firstName: "Yara", lastName: "Gray", email: "yara.gray@example.com", totalScore: 82, examName: "History Exam" },
+  { candidate_id: 28, firstName: "Zane", lastName: "Harris", email: "zane.harris@example.com", totalScore: 79, examName: "Math Exam" },
+  { candidate_id: 29, firstName: "Abby", lastName: "Irwin", email: "abby.irwin@example.com", totalScore: 66, examName: "Science Exam" },
+  { candidate_id: 30, firstName: "Ben", lastName: "Johnson", email: "ben.johnson@example.com", totalScore: 93, examName: "Literature Exam" },
+  { candidate_id: 31, firstName: "Chloe", lastName: "King", email: "chloe.king@example.com", totalScore: 78, examName: "History Exam" },
+  { candidate_id: 32, firstName: "Dylan", lastName: "Lee", email: "dylan.lee@example.com", totalScore: 85, examName: "Math Exam" },
+  { candidate_id: 33, firstName: "Eva", lastName: "Morris", email: "eva.morris@example.com", totalScore: 95, examName: "Science Exam" },
+  { candidate_id: 34, firstName: "Felix", lastName: "Nguyen", email: "felix.nguyen@example.com", totalScore: 81, examName: "Literature Exam" },
+  { candidate_id: 35, firstName: "Grace", lastName: "O'Connor", email: "grace.oconnor@example.com", totalScore: 88, examName: "History Exam" },
+  { candidate_id: 36, firstName: "Hugh", lastName: "Parker", email: "hugh.parker@example.com", totalScore: 79, examName: "Math Exam" },
+  { candidate_id: 37, firstName: "Isla", lastName: "Quinn", email: "isla.quinn@example.com", totalScore: 92, examName: "Science Exam" },
+  { candidate_id: 38, firstName: "Jack", lastName: "Reed", email: "jack.reed@example.com", totalScore: 83, examName: "Literature Exam" },
+  { candidate_id: 39, firstName: "Kara", lastName: "Scott", email: "kara.scott@example.com", totalScore: 70, examName: "History Exam" },
+  { candidate_id: 40, firstName: "Liam", lastName: "Taylor", email: "liam.taylor@example.com", totalScore: 86, examName: "Math Exam" },
 ];
 
 export default function ResultsPage() {
@@ -122,7 +122,10 @@ export default function ResultsPage() {
   };
 
   return (
-    <div>
+    <div className="p-6">
+        {/* Title */}
+      <h1 className="text-3xl font-bold mb-9 text-center text-blue-600">Candidate Results</h1>
+
       {/* Search Bar */}
       <SearchBar searchQuery={searchQuery} handleSearchChange={handleSearchChange} />
 
@@ -136,7 +139,7 @@ export default function ResultsPage() {
       {/* Pagination */}
       {filteredResults.length > 0 && (
         <div className="mt-4 flex justify-between items-center">
-          <div className="flex items-center">
+          <div className="flex items-center p-6">
             <button
               disabled={currentPage === 1}
               onClick={() => setCurrentPage(p => Math.max(p - 1, 1))}
@@ -180,7 +183,7 @@ export default function ResultsPage() {
           </div>
 
           {/* Results per page selector */}
-          <div>
+          <div className="p-6">
             <span className="mr-2">Results per page:</span>
             <select
               value={resultsPerPage}
