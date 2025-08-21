@@ -1,15 +1,16 @@
 package com.efe.examSimulator.moduleCandidateRegistration.service;
 
-import com.efe.examSimulator.moduleCandidateRegistration.dto.ApiResponse;
-import com.efe.examSimulator.moduleCandidateRegistration.dto.LoginRequest;
-import com.efe.examSimulator.moduleCandidateRegistration.dto.LoginResponse;
-import com.efe.examSimulator.moduleCandidateRegistration.dto.RegisterRequest;
+import com.efe.examSimulator.moduleCandidateRegistration.dto.*;
 import com.efe.examSimulator.moduleCandidateRegistration.model.Candidate;
 import com.efe.examSimulator.moduleCandidateRegistration.repository.CandidateRepository;
 import com.efe.examSimulator.moduleCandidateRegistration.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class CandidateService {
@@ -41,12 +42,21 @@ public class CandidateService {
     public LoginResponse login(LoginRequest request) {
         Candidate candidate = candidateRepository.findByEmail(request.getEmail())
                 .orElse(null);
-
-        if (candidate == null || !passwordEncoder.matches(request.getPassword(), candidate.getPassword())) {
+        if (candidate == null) {
+            return new LoginResponse("Invalid email or password", null);
+        }
+        if (!passwordEncoder.matches(request.getPassword(), candidate.getPassword())) {
             return new LoginResponse("Invalid email or password", null);
         }
 
         String token = jwtUtil.generateToken(candidate.getEmail());
-        return new LoginResponse("Login successful", token);
+
+        return new LoginResponse("Login successful", token) ;
+    }
+
+    public CandiadateResponse getAll() {
+        List<Candidate> candidates = candidateRepository.findAll();
+        if (candidates.isEmpty()) {return new CandiadateResponse("No Candidates Registered", null);}
+        return new CandiadateResponse("Fetched successfully",candidates);
     }
 }
