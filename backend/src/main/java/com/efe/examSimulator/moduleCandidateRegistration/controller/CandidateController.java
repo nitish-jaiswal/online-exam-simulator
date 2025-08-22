@@ -1,9 +1,6 @@
 package com.efe.examSimulator.moduleCandidateRegistration.controller;
 
-import com.efe.examSimulator.moduleCandidateRegistration.dto.ApiResponse;
-import com.efe.examSimulator.moduleCandidateRegistration.dto.LoginRequest;
-import com.efe.examSimulator.moduleCandidateRegistration.dto.LoginResponse;
-import com.efe.examSimulator.moduleCandidateRegistration.dto.RegisterRequest;
+import com.efe.examSimulator.moduleCandidateRegistration.dto.*;
 import com.efe.examSimulator.moduleCandidateRegistration.model.Candidate;
 import com.efe.examSimulator.moduleCandidateRegistration.repository.CandidateRepository;
 import com.efe.examSimulator.moduleCandidateRegistration.service.CandidateService;
@@ -39,22 +36,19 @@ public class CandidateController {
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) {
-        Candidate candidate = candidateRepository.findByEmail(request.getEmail())
-                .orElse(null);
-        System.out.println("hello  -> "+candidate);
-        if (candidate == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(new LoginResponse("Invalid email or password", null));
-        }
-        System.out.println("hello2  -> "+candidate);
-        if (!passwordEncoder.matches(request.getPassword(), candidate.getPassword())) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(new LoginResponse("Invalid email or password", null));
-        }
+       LoginResponse response = candidateService.login(request);
+       if (response.getMessage().equals("Invalid email or password")) {
+            return ResponseEntity.status(400).body(response);
+       }
+       return ResponseEntity.status(200).body(response);
+    }
 
-        System.out.println("hello3  -> "+candidate);
-        String token = jwtUtil.generateToken(candidate.getEmail());
-
-        return ResponseEntity.ok(new LoginResponse("Login successful", token));
+    @GetMapping("/candidates")
+    public ResponseEntity<CandiadateResponse> getAllCandidates(){
+        CandiadateResponse response = candidateService.getAll();
+        if (response.getMessage().equals("Fetched successfully")) {
+            return ResponseEntity.status(200).body(response);
+        }
+        return ResponseEntity.status(400).body(response);
     }
 }
