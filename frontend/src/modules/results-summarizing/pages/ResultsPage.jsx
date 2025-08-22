@@ -12,6 +12,9 @@ export default function ResultsPage() {
   const [results, setResults] = useState([]); 
   const [loading, setLoading] = useState(true); 
   const [error, setError] = useState(null); 
+  const [topFilter, setTopFilter] = useState(0);  
+  const [customTopFilter, setCustomTopFilter] = useState(0);  
+
 
   useEffect(() => {
     const fetchResults = async () => {
@@ -32,16 +35,32 @@ export default function ResultsPage() {
     result.email.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const totalPages = Math.ceil(filteredResults.length / resultsPerPage);
+  const sortedResults = filteredResults.sort((a, b) => b.totalScore - a.totalScore);
+
+  const numberToDisplay = topFilter > 0 ? topFilter : customTopFilter > 0 ? customTopFilter : filteredResults.length;
+
+
+  const topResults = sortedResults.slice(0, numberToDisplay);
+
+  // const totalPages = Math.ceil(filteredResults.length / resultsPerPage);
+
+  const totalPages = Math.ceil(topResults.length / resultsPerPage);
+
 
   if (currentPage > totalPages && totalPages > 0) {
     setCurrentPage(totalPages);
   }
 
-  const currentResults = filteredResults.slice(
-    (currentPage - 1) * resultsPerPage,
-    currentPage * resultsPerPage
-  );
+  // const currentResults = filteredResults.slice(
+  //   (currentPage - 1) * resultsPerPage,
+  //   currentPage * resultsPerPage
+  // );
+
+  const currentResults = topResults.slice(
+  (currentPage - 1) * resultsPerPage,
+  currentPage * resultsPerPage
+);
+
 
   const handleSearchChange = (e) => {
     setSearchQuery(e.target.value);
@@ -114,6 +133,48 @@ export default function ResultsPage() {
 
       {/* Search Bar */}
       <SearchBar searchQuery={searchQuery} handleSearchChange={handleSearchChange} />
+
+    <div className="flex items-center p-6">
+  {/* <label htmlFor="topFilter" className="mr-2 text-sm font-medium">Top N Results:</label> */}
+  <label htmlFor="topFilter" className="mr-2 text-sm font-medium">
+  {topFilter === "custom" 
+    ? `Top ${customTopFilter} Results`
+    : topFilter > 0 
+    ? `Top ${topFilter} Results` 
+    : "Results"}
+</label>
+
+  <select
+    id="topFilter"
+    value={topFilter === 0 ? '' : topFilter}
+    onChange={(e) => {
+      const value = e.target.value;
+      setTopFilter(value === '' ? 0 : value);
+      setCustomTopFilter(0); 
+    }}
+    className="p-2 border rounded"
+  >
+    <option value="">All Results</option>
+    {[5, 10, 15].map((num) => (
+      <option key={num} value={num}>
+        Top {num}
+      </option>
+    ))}
+    <option value="custom">Custom Number</option>
+  </select>
+
+  {/* Render input field only when "Custom Number" is selected */}
+  {topFilter === "custom" && (
+    <input
+      type="number"
+      value={customTopFilter}
+      onChange={(e) => setCustomTopFilter(Number(e.target.value))}
+      placeholder="Enter custom number"
+      className="ml-4 p-2 border rounded"
+    />
+  )}
+</div>
+
 
       {/* Table showing results */}
       {filteredResults.length > 0 ? (
