@@ -6,11 +6,17 @@ export default function QuestionBankApp() {
   return (
     <div className="p-4">
       <nav className="flex gap-4 mb-6">
-        {/* Use absolute paths starting with /question-bank/... */}
-        <Link to="/question-bank/add" className="text-blue-600 hover:underline">
+        {/* Grey buttons with hover */}
+        <Link
+          to="/question-bank/add"
+          className="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition"
+        >
           Add Questions
         </Link>
-        <Link to="/question-bank/view" className="text-blue-600 hover:underline">
+        <Link
+          to="/question-bank/view"
+          className="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition"
+        >
           View Questions
         </Link>
       </nav>
