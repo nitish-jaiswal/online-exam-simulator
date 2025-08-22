@@ -1,26 +1,24 @@
-// conduction/entity/CandidateExam.java
+// exam/creation/entity/ExamAssignment.java
 package com.efe.examSimulator.exam.conduction.entity;
 
 import com.efe.examSimulator.moduleCandidateRegistration.model.Candidate;
-import com.efe.examSimulator.exam.conduction.entity.Exam;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Entity
-@Table(name = "Candidate_Exams")
+@Table(name = "Exam_Assignments")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class CandidateExam {
+public class R_ExamAssignment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer candidateExamId;
+    private Integer assignmentId;
 
     @ManyToOne
     @JoinColumn(name = "candidate_id", nullable = false)
@@ -28,20 +26,14 @@ public class CandidateExam {
 
     @ManyToOne
     @JoinColumn(name = "exam_id", nullable = false)
-    private Exam exam;
+    private R_Exam exam;
 
-    private LocalDateTime startTime;
-    private LocalDateTime endTime;
+    private LocalDateTime assignedAt;
 
     @Enumerated(EnumType.STRING)
     private Status status;
 
-    private Integer totalScore;
-
     public enum Status {
-        Started, Completed, Pending
+        Assigned, Started, Completed
     }
-
-    @OneToMany(mappedBy = "candidateExam", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<CandidateExamQuestion> questions;
 }

@@ -11,7 +11,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class ExamResponseDto {
+public class R_ExamResponseDto {
     private String examName;
     private String description;
     private String startTime;

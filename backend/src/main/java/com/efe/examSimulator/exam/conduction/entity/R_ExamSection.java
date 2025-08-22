@@ -12,15 +12,15 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class ExamSection {
+public class R_ExamSection {
 
     @EmbeddedId
-    private ExamSectionId id;
+    private R_ExamSectionId id;
 
     @ManyToOne
     @MapsId("examId")
     @JoinColumn(name = "exam_id")
-    private Exam exam;
+    private R_Exam exam;
 
     @ManyToOne
     @MapsId("sectionId")

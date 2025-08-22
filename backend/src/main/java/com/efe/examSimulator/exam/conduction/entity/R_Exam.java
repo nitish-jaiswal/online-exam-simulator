@@ -1,7 +1,6 @@
 // exam/creation/entity/Exam.java
 package com.efe.examSimulator.exam.conduction.entity;
 
-import com.efe.examSimulator.questionbank.entity.Section;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -15,7 +14,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Exam {
+public class R_Exam {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,8 +32,8 @@ public class Exam {
     private LocalDateTime endTime;
 
     @OneToMany(mappedBy = "exam", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ExamSection> examSections;
+    private List<R_ExamSection> examSections;
 
     @OneToMany(mappedBy = "exam", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ExamAssignment> assignments;
+    private List<R_ExamAssignment> assignments;
 }

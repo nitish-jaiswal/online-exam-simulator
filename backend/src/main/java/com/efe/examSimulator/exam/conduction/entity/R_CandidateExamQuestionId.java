@@ -1,4 +1,4 @@
-// exam/creation/entity/ExamSectionId.java
+// conduction/entity/CandidateExamQuestionId.java
 package com.efe.examSimulator.exam.conduction.entity;
 
 import jakarta.persistence.Embeddable;
@@ -12,7 +12,7 @@ import java.io.Serializable;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode
-public class ExamSectionId implements Serializable {
-    private Integer examId;
-    private Integer sectionId;
+public class R_CandidateExamQuestionId implements Serializable {
+    private Integer candidateExamId;
+    private Integer questionId;
 }
