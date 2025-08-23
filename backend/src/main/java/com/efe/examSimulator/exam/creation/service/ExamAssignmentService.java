@@ -47,7 +47,7 @@ public class ExamAssignmentService {
                 candidate,
                 exam,
                 LocalDateTime.now(),  // Assigned at the time of creation
-                ExamAssignment.AssignmentStatus.ASSIGNED
+                ExamAssignment.AssignmentStatus.Assigned
         );
 
         examAssignmentRepository.save(examAssignment);

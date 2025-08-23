@@ -2,6 +2,7 @@ package com.efe.examSimulator.exam.creation.models;
 
 import com.efe.examSimulator.moduleCandidateRegistration.model.Candidate;
 import jakarta.persistence.*;
+import com.efe.examSimulator.exam.creation.models.ExamStatus;
 
 import java.time.LocalDateTime;
 
@@ -30,14 +31,14 @@ public class CandidateExam {
     private LocalDateTime endTime;
 
     @Enumerated(EnumType.STRING)
-    private ExamStatus status = ExamStatus.PENDING;
+    private ExamStatus status = ExamStatus.Pending;
 
     @Column(name = "total_score")
     private Integer totalScore;
 
     // Enum to define the possible statuses of the exam for the candidate
     public enum ExamStatus {
-        PENDING, IN_PROGRESS, COMPLETED, FAILED, PASSED
+        Started, Completed, Pending
     }
 
     // No-args constructor (required by JPA)
