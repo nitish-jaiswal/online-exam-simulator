@@ -24,7 +24,7 @@ public class Choice {
     private String choiceText;
 
     @Column(nullable = false)
-    public Boolean isCorrect;
+    private Boolean isCorrect;
 
     // Getters and Setters
     public Integer getChoiceId() {
