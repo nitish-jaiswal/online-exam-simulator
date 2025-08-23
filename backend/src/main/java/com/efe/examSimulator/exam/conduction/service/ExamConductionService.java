@@ -1,0 +1,96 @@
+// conduction/service/ExamConductionService.java
+package com.efe.examSimulator.exam.conduction.service;
+
+import com.efe.examSimulator.exam.creation.models.*;
+import com.efe.examSimulator.exam.creation.repository.*;
+import com.efe.examSimulator.exam.conduction.dto.*;
+import org.springframework.stereotype.Service;
+import com.efe.examSimulator.exam.creation.models.CandidateExam.ExamStatus;
+
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+public class ExamConductionService {
+
+    private final CandidateExamRepository candidateExamRepository;
+    private final CandidateExamQuestionRepository candidateExamQuestionRepository;
+    private final ExamAssignmentRepository examAssignmentRepository;
+    private final ExamRepository examRepository;
+
+    // Constructor with repository dependencies
+    public ExamConductionService(CandidateExamRepository candidateExamRepository,
+                                 CandidateExamQuestionRepository candidateExamQuestionRepository,
+                                 ExamAssignmentRepository examAssignmentRepository,
+                                 ExamRepository examRepository) {
+        this.candidateExamRepository = candidateExamRepository;
+        this.candidateExamQuestionRepository = candidateExamQuestionRepository;
+        this.examAssignmentRepository = examAssignmentRepository;
+        this.examRepository = examRepository;
+    }
+
+    // Fetch exam details for a candidate
+    public ExamResponseDto getExamForCandidate(Integer candidateId) {
+        CandidateExam candidateExam = candidateExamRepository.findByCandidate_CandidateId(candidateId)
+                .orElseThrow(() -> new RuntimeException("Exam not found for candidate"));
+
+        Exam exam = candidateExam.getExam();
+
+        // Fetch the assignment status
+        ExamAssignment assignment = examAssignmentRepository.findByExam_ExamIdAndCandidate_CandidateId(exam.getExamId(), candidateId)
+                .orElseThrow(() -> new RuntimeException("Assignment not found for candidate"));
+
+        // Fetch sections for the exam
+        List<ExamResponseDto.SectionDto> sections = exam.getExamSections().stream()
+                .map(es -> ExamResponseDto.SectionDto.builder()
+                        .sectionId(es.getSection().getSectionId())
+                        .sectionName(es.getSection().getSectionName())
+                        .questionsCount(es.getQuestionsCount())
+                        .build())
+                .collect(Collectors.toList());
+
+        return ExamResponseDto.builder()
+                .examName(exam.getExamName())
+                .description(exam.getDescription())
+                .startTime(exam.getStartTime() != null ? exam.getStartTime().toString() : null)
+                .endTime(exam.getEndTime() != null ? exam.getEndTime().toString() : null)
+                .status(candidateExam.getStatus().name())
+                .candidateExamId(candidateExam.getCandidateExamId())
+                .assignmentStatus(assignment.getStatus().name())
+                .sections(sections)
+                .build();
+    }
+
+    // Update exam status for a candidate
+    public void updateExamStatus(Integer candidateExamId, ExamStatusUpdateDto dto) {
+        CandidateExam candidateExam = candidateExamRepository.findById(candidateExamId)
+                .orElseThrow(() -> new RuntimeException("CandidateExam not found"));
+
+        candidateExam.setStatus(ExamStatus.valueOf(dto.getStatus()));
+        candidateExamRepository.save(candidateExam);
+    }
+
+    // Fetch questions for the candidate's exam
+    public List<QuestionResponseDto> getQuestions(Integer candidateExamId) {
+        List<CandidateExamQuestion> candidateExamQuestions = candidateExamQuestionRepository.findByCandidateExam_CandidateExamId(candidateExamId);
+
+        return candidateExamQuestions.stream().map(ceq -> {
+            List<QuestionResponseDto.ChoiceDto> choices = ceq.getQuestion().getChoices().stream()
+                    .map(c -> QuestionResponseDto.ChoiceDto.builder()
+                            .choiceId(c.getChoiceId())
+                            .choiceText(c.getChoiceText())
+                            .isCorrect(c.getIsCorrect())
+                            .build())
+                    .collect(Collectors.toList());
+
+            return QuestionResponseDto.builder()
+                    .questionId(ceq.getQuestion().getQuestionId())
+                    .questionText(ceq.getQuestion().getQuestionText())
+                    .sectionName(ceq.getSection().getSectionName())
+                    .sectionId(ceq.getSection().getSectionId())
+                    .choices(choices)
+                    .build();
+        }).collect(Collectors.toList());
+    }
+}

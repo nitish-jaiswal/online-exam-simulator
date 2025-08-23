@@ -2,6 +2,7 @@ package com.efe.examSimulator.exam.creation.models;
 
 import com.efe.examSimulator.moduleCandidateRegistration.model.Candidate;
 import jakarta.persistence.*;
+import com.efe.examSimulator.exam.creation.models.AssignmentStatus;
 
 import java.time.LocalDateTime;
 
@@ -15,7 +16,7 @@ public class ExamAssignment {
 
     @ManyToOne
     @JoinColumn(name = "candidate_id", nullable = false)
-    private Candidate candidate; // Assuming a `Candidate` model exists in your project
+    private Candidate candidate;
 
     @ManyToOne
     @JoinColumn(name = "exam_id", nullable = false)
@@ -25,7 +26,7 @@ public class ExamAssignment {
     private LocalDateTime assignedAt = LocalDateTime.now();
 
     @Enumerated(EnumType.STRING)
-    private AssignmentStatus status = AssignmentStatus.ASSIGNED;
+    private AssignmentStatus status = AssignmentStatus.Assigned;
 
     // No-arg constructor (required by JPA)
     public ExamAssignment() {}
@@ -81,6 +82,6 @@ public class ExamAssignment {
 
     // Enum for assignment status
     public enum AssignmentStatus {
-        ASSIGNED, STARTED, COMPLETED
+        Assigned, Started, Completed
     }
 }

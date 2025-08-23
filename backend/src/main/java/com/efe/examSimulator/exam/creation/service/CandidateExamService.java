@@ -47,7 +47,7 @@ public class CandidateExamService {
                 exam,
                 startTime,   // Start time, either from the exam or default
                 endTime,     // End time, either from the exam or calculated
-                CandidateExam.ExamStatus.PENDING,  // Initial status
+                CandidateExam.ExamStatus.Pending,  // Initial status
                 null          // Total score is null initially
         );
 
