@@ -6,16 +6,11 @@ const ExamDropdown = ({ onSelectExam }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Fetch exams on component mount
   useEffect(() => {
     const getExams = async () => {
       try {
         const examsData = await fetchExams();
-        // Filter exams to get unique exam names
-        const uniqueExams = Array.from(
-          new Map(examsData.map((exam) => [exam.exam_name, exam])).values()
-        );
-        setExams(uniqueExams);
+        setExams(examsData);  // Directly store the exams without filtering
       } catch (error) {
         setError("Failed to fetch exams");
       } finally {
@@ -27,7 +22,7 @@ const ExamDropdown = ({ onSelectExam }) => {
   }, []);
 
   const handleExamChange = (event) => {
-    const selectedExam = exams.find((exam) => exam.exam_name === event.target.value);
+    const selectedExam = exams.find((exam) => exam.examName === event.target.value);
     onSelectExam(selectedExam); // Pass the selected exam object to parent
   };
 
@@ -38,8 +33,8 @@ const ExamDropdown = ({ onSelectExam }) => {
       <select onChange={handleExamChange} disabled={loading}>
         <option value="">Select an Exam</option>
         {exams.map((exam) => (
-          <option key={exam.exam_id} value={exam.exam_name}>
-            {exam.exam_name}
+          <option key={exam.examId} value={exam.examName}>
+            {exam.examName}
           </option>
         ))}
       </select>
@@ -48,3 +43,88 @@ const ExamDropdown = ({ onSelectExam }) => {
 };
 
 export default ExamDropdown;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import React, { useEffect, useState } from "react";
+// import { fetchExams } from "../services/examService";
+
+// const ExamDropdown = ({ onSelectExam }) => {
+//   const [exams, setExams] = useState([]);
+//   const [loading, setLoading] = useState(true);
+//   const [error, setError] = useState(null);
+
+//   // Fetch exams on component mount
+//   useEffect(() => {
+//     const getExams = async () => {
+//       try {
+//         const examsData = await fetchExams();
+//         // Filter exams to get unique exam names
+//         const uniqueExams = Array.from(
+//           new Map(examsData.map((exam) => [exam.exam_name, exam])).values()
+//         );
+//         setExams(uniqueExams);
+//       } catch (error) {
+//         setError("Failed to fetch exams");
+//       } finally {
+//         setLoading(false);
+//       }
+//     };
+
+//     getExams();
+//   }, []);
+
+//   const handleExamChange = (event) => {
+//     const selectedExam = exams.find((exam) => exam.exam_name === event.target.value);
+//     onSelectExam(selectedExam); // Pass the selected exam object to parent
+//   };
+
+//   return (
+//     <div>
+//       {loading && <p>Loading exams...</p>}
+//       {error && <p>{error}</p>}
+//       <select onChange={handleExamChange} disabled={loading}>
+//         <option value="">Select an Exam</option>
+//         {exams.map((exam) => (
+//           <option key={exam.exam_id} value={exam.exam_name}>
+//             {exam.exam_name}
+//           </option>
+//         ))}
+//       </select>
+//     </div>
+//   );
+// };
+
+// export default ExamDropdown;
+
+
+
