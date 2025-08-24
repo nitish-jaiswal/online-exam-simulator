@@ -15,10 +15,10 @@ export default function App() {
           background: "#f8f9fa",
         }}
       >
-        <Link to="/question-bank">Question Bank</Link>
-        <Link to="/registration">Registration</Link>
-        <Link to="/exam">Exam</Link>
-        <Link to="/results-summarizing" className="text-blue-600 hover:underline">Results Summary</Link>
+        <Link to="/question-bank">Question Bank (Admin)</Link>
+        <Link to="/registration">Registration (Candidates)</Link>
+        <Link to="/exam">Exam (Admin)</Link>
+        <Link to="/results-summarizing">Results Summary (Candidates)</Link>
       </nav>
 
       <Routes>
