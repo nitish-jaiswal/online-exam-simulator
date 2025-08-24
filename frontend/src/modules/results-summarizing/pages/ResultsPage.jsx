@@ -43,8 +43,8 @@ const ResultsPage = () => {
           <select onChange={handleSelectBatch} disabled={!selectedExam}>
             <option value="">Select a Batch</option>
             {selectedExam.batches.map((batch) => (
-              <option key={batch.exam_id} value={batch.exam_id}>
-                {`${batch.start_time} - ${batch.end_time}`}
+              <option key={batch.examId} value={batch.examId}>
+                {`${batch.startTime} - ${batch.endTime}`}
               </option>
             ))}
           </select>
@@ -77,17 +77,17 @@ const ResultsPage = () => {
           </thead>
           <tbody>
             {results.candidates.map((candidate) => (
-              <tr key={candidate.candidate_id}>
-                <td>{candidate.first_name}</td>
-                <td>{candidate.last_name}</td>
+              <tr key={candidate.candidateId}>
+                <td>{candidate.firstName}</td>
+                <td>{candidate.lastName}</td>
                 <td>{candidate.email}</td>
                 {/* Display section scores */}
                 {Object.keys(results.sections).map((section) => (
                   <td key={section}>
-                    {candidate.section_scores[section]?.score || 0}
+                    {candidate.sectionScores[section]?.score || 0}
                   </td>
                 ))}
-                <td>{candidate.total_score}</td>
+                <td>{candidate.totalScore}</td>
               </tr>
             ))}
           </tbody>
@@ -98,6 +98,110 @@ const ResultsPage = () => {
 };
 
 export default ResultsPage;
+
+
+
+//works with mock
+// import React, { useState } from "react";
+// import ExamDropdown from "../components/ExamDropdown";
+// import { fetchBatchResults } from "../services/examService";
+
+// const ResultsPage = () => {
+//   const [selectedExam, setSelectedExam] = useState(null);
+//   const [selectedBatch, setSelectedBatch] = useState(null);
+//   const [results, setResults] = useState(null);  // State to store results
+//   const [loadingResults, setLoadingResults] = useState(false);
+//   const [error, setError] = useState(null);
+
+//   const handleSelectExam = (exam) => {
+//     setSelectedExam(exam);  // Set the selected exam
+//     setSelectedBatch(null);  // Reset batch when exam changes
+//     setResults(null);  // Reset results when exam changes
+//   };
+
+//   const handleSelectBatch = async (event) => {
+//     const batchId = event.target.value;  // Get the selected batch's exam_id
+
+//     setSelectedBatch(batchId);  // Store the selected batch id
+//     setLoadingResults(true);
+//     setError(null);
+
+//     try {
+//       const data = await fetchBatchResults(batchId);  // Fetch results based on batch's exam_id
+//       setResults(data);  // Store results in state
+//     } catch (error) {
+//       setError("Failed to fetch results.");
+//     } finally {
+//       setLoadingResults(false);
+//     }
+//   };
+
+//   return (
+//     <div>
+//       <h1>Results Summary</h1>
+//       <ExamDropdown onSelectExam={handleSelectExam} />
+
+//       {selectedExam && (
+//         <div>
+//           <h2>Choose a Batch for {selectedExam.exam_name}</h2>
+//           <select onChange={handleSelectBatch} disabled={!selectedExam}>
+//             <option value="">Select a Batch</option>
+//             {selectedExam.batches.map((batch) => (
+//               <option key={batch.exam_id} value={batch.exam_id}>
+//                 {`${batch.start_time} - ${batch.end_time}`}
+//               </option>
+//             ))}
+//           </select>
+//         </div>
+//       )}
+
+//       {/* Show selected batch */}
+//       {selectedBatch && <p>You have selected Batch: {selectedBatch}</p>}
+
+//       {/* Show loading state */}
+//       {loadingResults && <p>Loading results...</p>}
+
+//       {/* Show error state */}
+//       {error && <p>{error}</p>}
+
+//       {/* Show results in table */}
+//       {results && (
+//         <table>
+//           <thead>
+//             <tr>
+//               <th>First Name</th>
+//               <th>Last Name</th>
+//               <th>Email</th>
+//               {/* Add dynamic columns for sections */}
+//               {Object.keys(results.sections).map((section, idx) => (
+//                 <th key={idx}>{section}</th>
+//               ))}
+//               <th>Total Score</th>
+//             </tr>
+//           </thead>
+//           <tbody>
+//             {results.candidates.map((candidate) => (
+//               <tr key={candidate.candidate_id}>
+//                 <td>{candidate.first_name}</td>
+//                 <td>{candidate.last_name}</td>
+//                 <td>{candidate.email}</td>
+//                 {/* Display section scores */}
+//                 {Object.keys(results.sections).map((section) => (
+//                   <td key={section}>
+//                     {candidate.section_scores[section]?.score || 0}
+//                   </td>
+//                 ))}
+//                 <td>{candidate.total_score}</td>
+//               </tr>
+//             ))}
+//           </tbody>
+//         </table>
+//       )}
+//     </div>
+//   );
+// };
+
+// export default ResultsPage;
 
 
 
