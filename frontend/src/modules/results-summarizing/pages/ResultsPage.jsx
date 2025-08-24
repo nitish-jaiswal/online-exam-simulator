@@ -16,14 +16,14 @@ const ResultsPage = () => {
   };
 
   const handleSelectBatch = async (event) => {
-    const batchId = event.target.value;  // Get the selected batch's exam_id
+    const batchId = event.target.value;  // Get the selected batch's examId
 
     setSelectedBatch(batchId);  // Store the selected batch id
     setLoadingResults(true);
     setError(null);
 
     try {
-      const data = await fetchBatchResults(batchId);  // Fetch results based on batch's exam_id
+      const data = await fetchBatchResults(batchId);  // Fetch results based on batch's examId
       setResults(data);  // Store results in state
     } catch (error) {
       setError("Failed to fetch results.");
@@ -39,7 +39,7 @@ const ResultsPage = () => {
 
       {selectedExam && (
         <div>
-          <h2>Choose a Batch for {selectedExam.exam_name}</h2>
+          <h2>Choose a Batch for {selectedExam.examName}</h2>
           <select onChange={handleSelectBatch} disabled={!selectedExam}>
             <option value="">Select a Batch</option>
             {selectedExam.batches.map((batch) => (
@@ -101,7 +101,7 @@ export default ResultsPage;
 
 
 
-//works with mock
+// //works with mock
 // import React, { useState } from "react";
 // import ExamDropdown from "../components/ExamDropdown";
 // import { fetchBatchResults } from "../services/examService";
