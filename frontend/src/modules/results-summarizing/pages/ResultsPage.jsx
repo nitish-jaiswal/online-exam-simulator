@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import ExamDropdown from "../components/ExamDropdown";
-import { fetchBatchResults } from "../services/examService";
+import SearchBar from "../components/SearchBar";
+import { fetchBatchResults, fetchExams } from "../services/examService";
 
 const ResultsPage = () => {
   const [selectedExam, setSelectedExam] = useState(null);
@@ -8,16 +9,35 @@ const ResultsPage = () => {
   const [results, setResults] = useState(null);  // State to store results
   const [loadingResults, setLoadingResults] = useState(false);
   const [error, setError] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");  // Search query state
+  const [topFilter, setTopFilter] = useState(0);  // Top N Results state
+  const [customTopFilter, setCustomTopFilter] = useState(0);  // Custom input for Top N
+  const [currentPage, setCurrentPage] = useState(1); // Track current page
+  const [resultsPerPage, setResultsPerPage] = useState(10); // Results per page
 
+  // Fetching exams
+  useEffect(() => {
+    const getExams = async () => {
+      try {
+        const examsData = await fetchExams();
+        setExams(examsData);  // Set the exams data
+      } catch (error) {
+        setError("Failed to fetch exams");
+      }
+    };
+    getExams();
+  }, []);
+
+  // Handle the exam selection
   const handleSelectExam = (exam) => {
-    setSelectedExam(exam);  // Set the selected exam
+    setSelectedExam(exam);
     setSelectedBatch(null);  // Reset batch when exam changes
     setResults(null);  // Reset results when exam changes
   };
 
+  // Handle the batch selection
   const handleSelectBatch = async (event) => {
     const batchId = event.target.value;  // Get the selected batch's examId
-
     setSelectedBatch(batchId);  // Store the selected batch id
     setLoadingResults(true);
     setError(null);
@@ -32,11 +52,101 @@ const ResultsPage = () => {
     }
   };
 
+  // Handle search change
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+  };
+
+  // Handle Top N Filter Change
+  const handleTopFilterChange = (e) => {
+    const value = e.target.value;
+    setTopFilter(value === "custom" ? 0 : value);
+    setCustomTopFilter(0);  // Reset custom filter when a preset option is selected
+  };
+
+  // Handle Results Per Page Change
+  const handleResultsPerPageChange = (e) => {
+    setResultsPerPage(Number(e.target.value)); // Update results per page
+    setCurrentPage(1); // Reset to the first page whenever results per page change
+  };
+
+  // Filter the results based on Top N selection or custom input
+  const filteredResults = results
+    ? results.candidates.filter((candidate) =>
+        candidate.email.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+    : [];
+
+  const filteredTopResults =
+    topFilter > 0
+      ? filteredResults.slice(0, topFilter)  // Take top N results
+      : topFilter === "custom" && customTopFilter > 0
+      ? filteredResults.slice(0, customTopFilter)  // Custom number of results
+      : filteredResults;  // Show all results if no filter is applied
+
+  // Paginate the results
+  const totalPages = Math.ceil(filteredTopResults.length / resultsPerPage);
+  const currentResults = filteredTopResults.slice(
+    (currentPage - 1) * resultsPerPage,
+    currentPage * resultsPerPage
+  );
+
+  // Handle page change
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+  };
+
+  // Pagination component
+  const renderPagination = () => {
+    const pages = [];
+    for (let i = 1; i <= totalPages; i++) {
+      pages.push(i);
+    }
+
+    return (
+      <div className="flex justify-center mt-4">
+        <button
+          disabled={currentPage === 1}
+          onClick={() => handlePageChange(currentPage - 1)}
+          className="px-4 py-2 mx-2 bg-blue-600 text-white rounded disabled:bg-gray-300"
+        >
+          Previous
+        </button>
+        {pages.map((page) => (
+          <button
+            key={page}
+            onClick={() => handlePageChange(page)}
+            className={`px-4 py-2 mx-2 rounded ${
+              currentPage === page
+                ? "bg-blue-600 text-white"
+                : "bg-gray-200 text-blue-600"
+            }`}
+          >
+            {page}
+          </button>
+        ))}
+        <button
+          disabled={currentPage === totalPages}
+          onClick={() => handlePageChange(currentPage + 1)}
+          className="px-4 py-2 mx-2 bg-blue-600 text-white rounded disabled:bg-gray-300"
+        >
+          Next
+        </button>
+      </div>
+    );
+  };
+
   return (
-    <div>
-      <h1>Results Summary</h1>
+    <div className="p-6">
+      <h1 className="text-3xl font-bold mb-9 text-center text-blue-600">Candidate Results</h1>
+
+      {/* Search Bar */}
+      <SearchBar searchQuery={searchQuery} handleSearchChange={handleSearchChange} />
+
+      {/* Exam Dropdown */}
       <ExamDropdown onSelectExam={handleSelectExam} />
 
+      {/* Batch Dropdown */}
       {selectedExam && (
         <div>
           <h2>Choose a Batch for {selectedExam.examName}</h2>
@@ -51,9 +161,45 @@ const ResultsPage = () => {
         </div>
       )}
 
-      {/* Show selected batch */}
-      {selectedBatch && <p>You have selected Batch: {selectedBatch}</p>}
+      {/* Top N Filter */}
+      <div className="flex items-center p-6">
+        <label htmlFor="topFilter" className="mr-2 text-sm font-medium">
+          {topFilter === "custom"
+            ? `Top ${customTopFilter} Results`
+            : topFilter > 0
+            ? `Top ${topFilter} Results`
+            : "Results"}
+        </label>
 
+        <select
+          id="topFilter"
+          value={topFilter === 0 ? "" : topFilter}
+          onChange={handleTopFilterChange}
+          className="p-2 border rounded"
+        >
+          <option value="">All Results</option>
+          {[5, 10, 15].map((num) => (
+            <option key={num} value={num}>
+              Top {num}
+            </option>
+          ))}
+          <option value="custom">Custom Number</option>
+        </select>
+
+        {topFilter === "custom" && (
+          <input
+            type="number"
+            value={customTopFilter}
+            onChange={(e) => setCustomTopFilter(Number(e.target.value))}
+            placeholder="Enter custom number"
+            className="ml-4 p-2 border rounded"
+          />
+        )}
+      </div>
+
+      
+
+      
       {/* Show loading state */}
       {loadingResults && <p>Loading results...</p>}
 
@@ -61,43 +207,384 @@ const ResultsPage = () => {
       {error && <p>{error}</p>}
 
       {/* Show results in table */}
-      {results && (
-        <table>
+      {currentResults.length > 0 ? (
+        <table className="min-w-full table-auto border-collapse border border-gray-200">
           <thead>
-            <tr>
-              <th>First Name</th>
-              <th>Last Name</th>
-              <th>Email</th>
+            <tr className="bg-blue-100">
+              <th className="border px-6 py-3 text-left text-sm font-medium text-gray-700">First Name</th>
+              <th className="border px-6 py-3 text-left text-sm font-medium text-gray-700">Last Name</th>
+              <th className="border px-6 py-3 text-left text-sm font-medium text-gray-700">Email</th>
               {/* Add dynamic columns for sections */}
-              {Object.keys(results.sections).map((section, idx) => (
-                <th key={idx}>{section}</th>
+              {results && Object.keys(results.sections).map((section, idx) => (
+                <th key={idx} className="border px-6 py-3 text-left text-sm font-medium text-gray-700">{section}</th>
               ))}
-              <th>Total Score</th>
+              <th className="border px-6 py-3 text-left text-sm font-medium text-gray-700">Total Score</th>
             </tr>
           </thead>
           <tbody>
-            {results.candidates.map((candidate) => (
-              <tr key={candidate.candidateId}>
-                <td>{candidate.firstName}</td>
-                <td>{candidate.lastName}</td>
-                <td>{candidate.email}</td>
+            {currentResults.map((candidate) => (
+              <tr key={candidate.candidateId} className="hover:bg-gray-50">
+                <td className="border px-6 py-3 text-sm font-medium text-gray-700">{candidate.firstName}</td>
+                <td className="border px-6 py-3 text-sm font-medium text-gray-700">{candidate.lastName}</td>
+                <td className="border px-6 py-3 text-sm font-medium text-gray-700">{candidate.email}</td>
                 {/* Display section scores */}
                 {Object.keys(results.sections).map((section) => (
-                  <td key={section}>
+                  <td key={section} className="border px-6 py-3 text-sm font-medium text-gray-700">
                     {candidate.sectionScores[section]?.score || 0}
                   </td>
                 ))}
-                <td>{candidate.totalScore}</td>
+                <td className="border px-6 py-3 text-sm font-medium text-gray-700">{candidate.totalScore}</td>
               </tr>
             ))}
           </tbody>
         </table>
+      ) : (
+        <p>No results found</p>
       )}
+
+      {/* Pagination */}
+      {renderPagination()}
+
+      {/* Results Per Page Dropdown */}
+      <div className="flex items-center mb-4">
+        <label htmlFor="resultsPerPage" className="mr-2 text-sm font-medium">
+          Results per Page:
+        </label>
+        <select
+          id="resultsPerPage"
+          value={resultsPerPage}
+          onChange={handleResultsPerPageChange}
+          className="p-2 border rounded"
+        >
+          {[5, 10, 15, 20].map((num) => (
+            <option key={num} value={num}>
+              {num}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      
     </div>
   );
 };
 
 export default ResultsPage;
+
+
+
+
+
+
+//works till filtering top n
+// import React, { useState, useEffect } from "react";
+// import ExamDropdown from "../components/ExamDropdown";
+// import SearchBar from "../components/SearchBar";
+// import { fetchBatchResults, fetchExams } from "../services/examService";
+
+// const ResultsPage = () => {
+//   const [selectedExam, setSelectedExam] = useState(null);
+//   const [selectedBatch, setSelectedBatch] = useState(null);
+//   const [results, setResults] = useState(null);  // State to store results
+//   const [loadingResults, setLoadingResults] = useState(false);
+//   const [error, setError] = useState(null);
+//   const [searchQuery, setSearchQuery] = useState("");  // Search query state
+//   const [topFilter, setTopFilter] = useState(0);  // Top N Results state
+//   const [customTopFilter, setCustomTopFilter] = useState(0);  // Custom input for Top N
+
+//   // Fetching exams
+//   useEffect(() => {
+//     const getExams = async () => {
+//       try {
+//         const examsData = await fetchExams();
+//         setExams(examsData);  // Set the exams data
+//       } catch (error) {
+//         setError("Failed to fetch exams");
+//       }
+//     };
+//     getExams();
+//   }, []);
+
+//   // Handle the exam selection
+//   const handleSelectExam = (exam) => {
+//     setSelectedExam(exam);
+//     setSelectedBatch(null);  // Reset batch when exam changes
+//     setResults(null);  // Reset results when exam changes
+//   };
+
+//   // Handle the batch selection
+//   const handleSelectBatch = async (event) => {
+//     const batchId = event.target.value;  // Get the selected batch's examId
+//     setSelectedBatch(batchId);  // Store the selected batch id
+//     setLoadingResults(true);
+//     setError(null);
+
+//     try {
+//       const data = await fetchBatchResults(batchId);  // Fetch results based on batch's examId
+//       setResults(data);  // Store results in state
+//     } catch (error) {
+//       setError("Failed to fetch results.");
+//     } finally {
+//       setLoadingResults(false);
+//     }
+//   };
+
+//   // Handle search change
+//   const handleSearchChange = (e) => {
+//     setSearchQuery(e.target.value);
+//   };
+
+//   // Handle Top N Filter Change
+//   const handleTopFilterChange = (e) => {
+//     const value = e.target.value;
+//     setTopFilter(value === "custom" ? 0 : value);
+//     setCustomTopFilter(0);  // Reset custom filter when a preset option is selected
+//   };
+
+//   // Filter the results based on Top N selection or custom input
+//   const filteredResults = results
+//     ? results.candidates.filter((candidate) =>
+//         candidate.email.toLowerCase().includes(searchQuery.toLowerCase())
+//       )
+//     : [];
+
+//   const filteredTopResults =
+//     topFilter > 0
+//       ? filteredResults.slice(0, topFilter)  // Take top N results
+//       : topFilter === "custom" && customTopFilter > 0
+//       ? filteredResults.slice(0, customTopFilter)  // Custom number of results
+//       : filteredResults;  // Show all results if no filter is applied
+
+//   return (
+//     <div className="p-6">
+//       <h1 className="text-3xl font-bold mb-9 text-center text-blue-600">Candidate Results</h1>
+
+//       {/* Exam Dropdown */}
+//       <ExamDropdown onSelectExam={handleSelectExam} />
+
+//       {/* Batch Dropdown */}
+//       {selectedExam && (
+//         <div>
+//           <h2>Choose a Batch for {selectedExam.examName}</h2>
+//           <select onChange={handleSelectBatch} disabled={!selectedExam}>
+//             <option value="">Select a Batch</option>
+//             {selectedExam.batches.map((batch) => (
+//               <option key={batch.examId} value={batch.examId}>
+//                 {`${batch.startTime} - ${batch.endTime}`}
+//               </option>
+//             ))}
+//           </select>
+//         </div>
+//       )}
+
+//       {/* Top N Filter */}
+//       <div className="flex items-center p-6">
+//         <label htmlFor="topFilter" className="mr-2 text-sm font-medium">
+//           {topFilter === "custom"
+//             ? `Top ${customTopFilter} Results`
+//             : topFilter > 0
+//             ? `Top ${topFilter} Results`
+//             : "Results"}
+//         </label>
+
+//         <select
+//           id="topFilter"
+//           value={topFilter === 0 ? "" : topFilter}
+//           onChange={handleTopFilterChange}
+//           className="p-2 border rounded"
+//         >
+//           <option value="">All Results</option>
+//           {[5, 10, 15].map((num) => (
+//             <option key={num} value={num}>
+//               Top {num}
+//             </option>
+//           ))}
+//           <option value="custom">Custom Number</option>
+//         </select>
+
+//         {topFilter === "custom" && (
+//           <input
+//             type="number"
+//             value={customTopFilter}
+//             onChange={(e) => setCustomTopFilter(Number(e.target.value))}
+//             placeholder="Enter custom number"
+//             className="ml-4 p-2 border rounded"
+//           />
+//         )}
+//       </div>
+
+//       {/* Search Bar */}
+//       <SearchBar searchQuery={searchQuery} handleSearchChange={handleSearchChange} />
+
+//       {/* Show loading state */}
+//       {loadingResults && <p>Loading results...</p>}
+
+//       {/* Show error state */}
+//       {error && <p>{error}</p>}
+
+//       {/* Show results in table */}
+//       {filteredTopResults.length > 0 ? (
+//         <table className="min-w-full table-auto border-collapse border border-gray-200">
+//           <thead>
+//             <tr className="bg-blue-100">
+//               <th className="border px-6 py-3 text-left text-sm font-medium text-gray-700">First Name</th>
+//               <th className="border px-6 py-3 text-left text-sm font-medium text-gray-700">Last Name</th>
+//               <th className="border px-6 py-3 text-left text-sm font-medium text-gray-700">Email</th>
+//               {/* Add dynamic columns for sections */}
+//               {results && Object.keys(results.sections).map((section, idx) => (
+//                 <th key={idx} className="border px-6 py-3 text-left text-sm font-medium text-gray-700">{section}</th>
+//               ))}
+//               <th className="border px-6 py-3 text-left text-sm font-medium text-gray-700">Total Score</th>
+//             </tr>
+//           </thead>
+//           <tbody>
+//             {filteredTopResults.map((candidate) => (
+//               <tr key={candidate.candidateId} className="hover:bg-gray-50">
+//                 <td className="border px-6 py-3 text-sm font-medium text-gray-700">{candidate.firstName}</td>
+//                 <td className="border px-6 py-3 text-sm font-medium text-gray-700">{candidate.lastName}</td>
+//                 <td className="border px-6 py-3 text-sm font-medium text-gray-700">{candidate.email}</td>
+//                 {/* Display section scores */}
+//                 {Object.keys(results.sections).map((section) => (
+//                   <td key={section} className="border px-6 py-3 text-sm font-medium text-gray-700">
+//                     {candidate.sectionScores[section]?.score || 0}
+//                   </td>
+//                 ))}
+//                 <td className="border px-6 py-3 text-sm font-medium text-gray-700">{candidate.totalScore}</td>
+//               </tr>
+//             ))}
+//           </tbody>
+//         </table>
+//       ) : (
+//         <p>No results found</p>
+//       )}
+//     </div>
+//   );
+// };
+
+// export default ResultsPage;
+
+
+
+
+// import React, { useState } from "react";
+// import ExamDropdown from "../components/ExamDropdown";
+// import { fetchBatchResults } from "../services/examService";
+
+// const ResultsPage = () => {
+//   const [selectedExam, setSelectedExam] = useState(null);
+//   const [selectedBatch, setSelectedBatch] = useState(null);
+//   const [results, setResults] = useState(null);  // State to store results
+//   const [loadingResults, setLoadingResults] = useState(false);
+//   const [error, setError] = useState(null);
+//   const [searchQuery, setSearchQuery] = useState("");  // State to handle search query
+
+
+//   const handleSelectExam = (exam) => {
+//     setSelectedExam(exam);  // Set the selected exam
+//     setSelectedBatch(null);  // Reset batch when exam changes
+//     setResults(null);  // Reset results when exam changes
+//   };
+
+//   const handleSelectBatch = async (event) => {
+//     const batchId = event.target.value;  // Get the selected batch's examId
+
+//     setSelectedBatch(batchId);  // Store the selected batch id
+//     setLoadingResults(true);
+//     setError(null);
+
+//     try {
+//       const data = await fetchBatchResults(batchId);  // Fetch results based on batch's examId
+//       setResults(data);  // Store results in state
+//     } catch (error) {
+//       setError("Failed to fetch results.");
+//     } finally {
+//       setLoadingResults(false);
+//     }
+//   };
+
+//   // Handle search query change
+//   const handleSearchChange = (e) => {
+//     setSearchQuery(e.target.value);  // Update search query
+//   };
+
+//   // Filter results based on the search query
+//   const filteredResults = results
+//     ? results.candidates.filter(candidate =>
+//         candidate.email.toLowerCase().includes(searchQuery.toLowerCase())  // Filter by email
+//       )
+//     : [];
+
+
+//   return (
+//     <div>
+//       <h1>Results Summary</h1>
+
+//       {/* Include the SearchBar component */}
+//       <SearchBar searchQuery={searchQuery} handleSearchChange={handleSearchChange} />
+
+//       <ExamDropdown onSelectExam={handleSelectExam} />
+
+//       {selectedExam && (
+//         <div>
+//           <h2>Choose a Batch for {selectedExam.examName}</h2>
+//           <select onChange={handleSelectBatch} disabled={!selectedExam}>
+//             <option value="">Select a Batch</option>
+//             {selectedExam.batches.map((batch) => (
+//               <option key={batch.examId} value={batch.examId}>
+//                 {`${batch.startTime} - ${batch.endTime}`}
+//               </option>
+//             ))}
+//           </select>
+//         </div>
+//       )}
+
+//       {/* Show selected batch
+//       {selectedBatch && <p>You have selected Batch: {selectedBatch}</p>} */}
+
+//       {/* Show loading state */}
+//       {loadingResults && <p>Loading results...</p>}
+
+//       {/* Show error state */}
+//       {error && <p>{error}</p>}
+
+//       {/* Show results in table */}
+//       {results && (
+//         <table>
+//           <thead>
+//             <tr>
+//               <th>First Name</th>
+//               <th>Last Name</th>
+//               <th>Email</th>
+//               {/* Add dynamic columns for sections */}
+//               {Object.keys(results.sections).map((section, idx) => (
+//                 <th key={idx}>{section}</th>
+//               ))}
+//               <th>Total Score</th>
+//             </tr>
+//           </thead>
+//           <tbody>
+//             {results.candidates.map((candidate) => (
+//               <tr key={candidate.candidateId}>
+//                 <td>{candidate.firstName}</td>
+//                 <td>{candidate.lastName}</td>
+//                 <td>{candidate.email}</td>
+//                 {/* Display section scores */}
+//                 {Object.keys(results.sections).map((section) => (
+//                   <td key={section}>
+//                     {candidate.sectionScores[section]?.score || 0}
+//                   </td>
+//                 ))}
+//                 <td>{candidate.totalScore}</td>
+//               </tr>
+//             ))}
+//           </tbody>
+//         </table>
+//       )}
+//     </div>
+//   );
+// };
+
+// export default ResultsPage;
 
 
 
