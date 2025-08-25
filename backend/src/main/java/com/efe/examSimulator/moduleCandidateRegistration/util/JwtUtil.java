@@ -16,6 +16,7 @@ public class JwtUtil {
         return Jwts.builder()
                 .claim("candidateId", candidateId)
                 .setSubject(email)
+                .claim("candidateId",candidateId)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + EXPIRATION_TIME))
                 .signWith(key)
