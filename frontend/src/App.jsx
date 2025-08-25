@@ -14,6 +14,7 @@ import LogoutButton from "./LogoutButton.jsx";
 import WelcomePage from "./WelcomePage.jsx";
 import AdminDashboard from "./modules/AdminDashboard.jsx";
 import AdminAuth from "./modules/exam/components/AdminAuth.jsx";
+import { isSuperAdmin, isCandidate } from "./auth.js";
 
 // Optional: helper to style active link (kept simple here)
 function NavBar() {
@@ -21,7 +22,11 @@ function NavBar() {
   const isHome = location.pathname === "/" || location.pathname === "/welcome";
 
   return (
-    <header className="sticky top-0 z-20 bg-white border-b border-gray-200">
+    // <-- added id so other components (e.g. QuestionsPage) can measure navbar height
+    <header
+      id="main-navbar"
+      className="sticky top-0 z-20 bg-white border-b border-gray-200"
+    >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
         {/* Left: Home with logo (choose either image OR video) */}
         <Link
@@ -37,11 +42,15 @@ function NavBar() {
             </span>{" "}
           </div>
         </Link>
+        <div className="text-left text-cyan-700 font-bold text-xl md:text-2xl bg-white px-4 py-3 rounded-lg border border-cyan-200 shadow-sm max-w-fit">
+          {" "}
+          System for Monitoring, Assessment, Reporting & Testing{" "}
+        </div>
 
         {/* Right: Logout */}
-        <div className="flex items-center gap-2 text-sm sm:text-base font-semibold text-cyan-700">
-          {/* LogoutButton should already handle clearing storage and routing; keep original behavior */}
-          <LogoutButton />
+        <div className="flex items-center gap-2 text-sm sm:text-base font-semibold text-cyan-700 border border-cyan-400 hover:border-cyan-500 transition-colors rounded-lg px-3 py-1.5 bg-white">
+          {" "}
+          <LogoutButton />{" "}
         </div>
       </nav>
     </header>
