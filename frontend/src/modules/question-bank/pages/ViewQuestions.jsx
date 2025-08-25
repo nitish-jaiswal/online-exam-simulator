@@ -43,9 +43,10 @@ export default function ViewQuestions() {
   }, []);
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this question?")) return;
+    if (!window.confirm("Are you sure you want to delete this question?"))
+      return;
     await axios.delete(`http://localhost:8080/questions/${id}`);
-    setQuestions(questions.filter((q) => q.questionId !== id));
+    setQuestions((prev) => prev.filter((q) => q.questionId !== id));
   };
 
   const handleEdit = async (q) => {
@@ -62,11 +63,11 @@ export default function ViewQuestions() {
 
   // Filtering + Sorting
   const filtered = questions
+    .filter((q) => q.questionText.toLowerCase().includes(search.toLowerCase()))
     .filter((q) =>
-      q.questionText.toLowerCase().includes(search.toLowerCase())
-    )
-    .filter((q) =>
-      selectedSections.length === 0 ? true : selectedSections.includes(q.section)
+      selectedSections.length === 0
+        ? true
+        : selectedSections.includes(q.section)
     )
     .sort((a, b) =>
       sortBy === "asc"
@@ -79,9 +80,13 @@ export default function ViewQuestions() {
   const paginated = filtered.slice(startIndex, startIndex + pageSize);
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-6">Question Bank</h1>
+    <div className="p-8 bg-cyan-50 overflow-x-hidden">
+      {/* Header */}
+      <h1 className="text-3xl font-bold mb-6 text-cyan-700">
+        📚 Question Bank
+      </h1>
 
+      {/* Controls */}
       <ControlsBar
         search={search}
         setSearch={setSearch}
@@ -92,7 +97,14 @@ export default function ViewQuestions() {
         setSelectedSections={setSelectedSections}
       />
 
-      <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      {/* Questions grid: max 4 cols, fixed row height for uniform small tiles */}
+      <div
+        className="
+          grid gap-4
+          grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-
+          [grid-auto-rows:11rem]
+        "
+      >
         {paginated.map((q) => (
           <QuestionCard
             key={q.questionId}
@@ -103,21 +115,24 @@ export default function ViewQuestions() {
         ))}
       </div>
 
-      <div className="flex justify-center mt-6 gap-2">
+      {/* Pagination */}
+      <div className="flex justify-center mt-8 gap-2">
         <button
           disabled={currentPage === 1}
           onClick={() => setCurrentPage((p) => p - 1)}
-          className="px-3 py-1 border rounded disabled:opacity-50"
+          className="px-4 py-2 border border-cyan-300 rounded-lg shadow-sm bg-white text-cyan-700 hover:bg-cyan-100 disabled:opacity-50 transition"
         >
-          Prev
+          ⬅ Prev
         </button>
 
         {Array.from({ length: totalPages }, (_, i) => (
           <button
             key={i + 1}
             onClick={() => setCurrentPage(i + 1)}
-            className={`px-3 py-1 border rounded ${
-              currentPage === i + 1 ? "bg-blue-500 text-white" : ""
+            className={`px-4 py-2 border rounded-lg shadow-sm transition ${
+              currentPage === i + 1
+                ? "bg-cyan-600 text-white border-cyan-600"
+                : "bg-white border-cyan-300 text-cyan-700 hover:bg-cyan-100"
             }`}
           >
             {i + 1}
@@ -127,9 +142,9 @@ export default function ViewQuestions() {
         <button
           disabled={currentPage === totalPages}
           onClick={() => setCurrentPage((p) => p + 1)}
-          className="px-3 py-1 border rounded disabled:opacity-50"
+          className="px-4 py-2 border border-cyan-300 rounded-lg shadow-sm bg-white text-cyan-700 hover:bg-cyan-100 disabled:opacity-50 transition"
         >
-          Next
+          Next ➝
         </button>
       </div>
     </div>

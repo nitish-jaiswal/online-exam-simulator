@@ -1,17 +1,18 @@
 import React, { useEffect, useMemo, useState } from "react";
 import AssignExam from "./AssignExam";
+import { Link } from "react-router-dom";
 
 function CreateExam() {
   const [loadingSections, setLoadingSections] = useState(true);
   const [sectionsError, setSectionsError] = useState("");
-  const [sections, setSections] = useState([]); // [{sectionId, sectionName, description}]
+  const [sections, setSections] = useState([]);
 
   const [examName, setExamName] = useState("");
   const [description, setDescription] = useState("");
-  const [startTime, setStartTime] = useState(""); // "YYYY-MM-DDTHH:mm"
-  const [endTime, setEndTime] = useState(""); // "YYYY-MM-DDTHH:mm"
-  const [selectedSectionIds, setSelectedSectionIds] = useState([]); // number[]
-  const [questionsCountBySection, setQuestionsCountBySection] = useState({}); // { [sectionId]: number }
+  const [startTime, setStartTime] = useState("");
+  const [endTime, setEndTime] = useState("");
+  const [selectedSectionIds, setSelectedSectionIds] = useState([]);
+  const [questionsCountBySection, setQuestionsCountBySection] = useState({});
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -54,17 +55,13 @@ function CreateExam() {
     return Math.round(diffMs / (1000 * 60));
   }, [startTime, endTime]);
 
-  // Update selected sections from multi-select
   function handleSectionsChange(e) {
     const opts = Array.from(e.target.selectedOptions);
     const ids = opts.map((o) => Number(o.value));
     setSelectedSectionIds(ids);
-    // prune questionsCount entries for unselected sections
     setQuestionsCountBySection((prev) => {
       const next = {};
-      for (const id of ids) {
-        next[id] = prev[id] ?? 1; // default to 1 if not set
-      }
+      for (const id of ids) next[id] = prev[id] ?? 1;
       return next;
     });
   }
@@ -82,7 +79,6 @@ function CreateExam() {
     setSubmitError("");
     setCreatedExamId(null);
 
-    // Basic validation
     if (!examName.trim()) {
       setSubmitError("Exam name is required.");
       return;
@@ -97,7 +93,6 @@ function CreateExam() {
       setSubmitError("Select at least one section.");
       return;
     }
-    // Ensure questionsCount provided for each section
     for (const id of selectedSectionIds) {
       const qc = questionsCountBySection[id];
       if (!Number.isFinite(qc) || qc <= 0) {
@@ -108,12 +103,11 @@ function CreateExam() {
       }
     }
 
-    // Build payload per spec (totalTime from start/end)
     const payload = {
       examName: examName.trim(),
       description: description.trim(),
-      totalTime, // derived
-      startTime, // already in ISO-local format from input type="datetime-local"
+      totalTime,
+      startTime,
       endTime,
       sections: selectedSectionIds.map((id) => ({
         sectionId: id,
@@ -132,14 +126,12 @@ function CreateExam() {
         body: JSON.stringify(payload),
       });
       if (!resp.ok) {
-        // If server returns plain text (e.g., error), try to read it
         const text = await resp.text();
         throw new Error(
           `Create failed (${resp.status}): ${text || "Unknown error"}`
         );
       }
 
-      // The API returns only the examId (plain number). Try json first, then text fallback.
       let examId = null;
       const contentType = resp.headers.get("content-type") || "";
       if (contentType.includes("application/json")) {
@@ -150,11 +142,8 @@ function CreateExam() {
         const parsed = Number(text.trim());
         examId = Number.isFinite(parsed) ? parsed : null;
       }
-
-      if (!examId && examId !== 0) {
+      if (!examId && examId !== 0)
         throw new Error("Server did not return a valid examId.");
-      }
-
       setCreatedExamId(examId);
     } catch (e) {
       setSubmitError(e.message || "Failed to create exam");
@@ -164,206 +153,191 @@ function CreateExam() {
   }
 
   return (
-    <div
-      style={{
-        fontFamily: "sans-serif",
-        lineHeight: 1.5,
-        maxWidth: 820,
-        margin: "0 auto",
-      }}
-    >
-      <h2>Create Exam</h2>
+    <div className="max-w-6xl mx-auto p-6 font-sans">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Left: Create form card */}
+        <div className="bg-white rounded-lg shadow p-6">
+          <h2 className="text-2xl font-bold text-cyan-700 mb-6">Create Exam</h2>
 
-      {loadingSections && <div>Loading sections...</div>}
-      {sectionsError && <div style={{ color: "red" }}>{sectionsError}</div>}
+          {loadingSections && (
+            <div className="text-gray-600">Loading sections...</div>
+          )}
+          {sectionsError && <div className="text-red-600">{sectionsError}</div>}
 
-      <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: 12 }}>
-          <label>
-            Exam Name
-            <input
-              type="text"
-              value={examName}
-              onChange={(e) => setExamName(e.target.value)}
-              placeholder="Basic Aptitude Exam"
-              style={{
-                display: "block",
-                width: "100%",
-                padding: 8,
-                marginTop: 4,
-              }}
-            />
-          </label>
-        </div>
-
-        <div style={{ marginBottom: 12 }}>
-          <label>
-            Description
-            <textarea
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="An exam to test Aptitude skills."
-              rows={3}
-              style={{
-                display: "block",
-                width: "100%",
-                padding: 8,
-                marginTop: 4,
-              }}
-            />
-          </label>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            gap: 12,
-            flexWrap: "wrap",
-            marginBottom: 12,
-          }}
-        >
-          <label style={{ flex: "1 1 240px" }}>
-            Start Time
-            <input
-              type="datetime-local"
-              value={startTime}
-              onChange={(e) => setStartTime(e.target.value)}
-              style={{
-                display: "block",
-                width: "100%",
-                padding: 8,
-                marginTop: 4,
-              }}
-            />
-          </label>
-
-          <label style={{ flex: "1 1 240px" }}>
-            End Time
-            <input
-              type="datetime-local"
-              value={endTime}
-              onChange={(e) => setEndTime(e.target.value)}
-              style={{
-                display: "block",
-                width: "100%",
-                padding: 8,
-                marginTop: 4,
-              }}
-            />
-          </label>
-
-          <div style={{ flex: "1 1 160px" }}>
-            <div>Total Time (mins)</div>
-            <div
-              style={{
-                border: "1px solid #ccc",
-                borderRadius: 4,
-                padding: 8,
-                marginTop: 4,
-                background: "#f8f8f8",
-              }}
-              title="Derived from start and end time"
-            >
-              {totalTime ?? "—"}
+          <form onSubmit={handleSubmit} className="space-y-5">
+            {/* Exam Name */}
+            <div>
+              <label className="block font-medium text-gray-700">
+                Exam Name
+                <input
+                  type="text"
+                  value={examName}
+                  onChange={(e) => setExamName(e.target.value)}
+                  placeholder="Basic Aptitude Exam"
+                  className="mt-1 block w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-cyan-400"
+                />
+              </label>
             </div>
-          </div>
-        </div>
 
-        <div style={{ marginBottom: 12 }}>
-          <label>
-            Sections (to select multiple use Ctrl/Cmd or Shift)
-            <select
-              multiple
-              value={selectedSectionIds.map(String)}
-              onChange={handleSectionsChange}
-              size={Math.min(8, Math.max(4, sections.length))}
-              style={{
-                display: "block",
-                width: "100%",
-                padding: 8,
-                marginTop: 4,
-              }}
-            >
-              {sections.map((s) => (
-                <option key={s.sectionId} value={String(s.sectionId)}>
-                  {s.sectionName} — {s.description}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
+            {/* Description */}
+            <div>
+              <label className="block font-medium text-gray-700">
+                Description
+                <textarea
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="An exam to test Aptitude skills."
+                  rows={3}
+                  className="mt-1 block w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-cyan-400"
+                />
+              </label>
+            </div>
 
-        {selectedSectionIds.length > 0 && (
-          <div
-            style={{
-              border: "1px solid #ddd",
-              borderRadius: 8,
-              padding: 12,
-              marginBottom: 12,
-              background: "#fafafa",
-            }}
-          >
-            <h3 style={{ marginTop: 0 }}>Questions per Selected Section</h3>
-            {selectedSectionIds.map((id) => {
-              const sec = sections.find((s) => s.sectionId === id);
-              return (
-                <div
-                  key={id}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 12,
-                    padding: "8px 0",
-                    borderBottom: "1px dashed #eee",
-                  }}
-                >
-                  <div style={{ minWidth: 220 }}>
-                    {sec ? `${sec.sectionName}` : `Section ${id}`}
-                  </div>
-                  <label>
-                    Questions Count
-                    <input
-                      type="number"
-                      min={1}
-                      step={1}
-                      value={questionsCountBySection[id] ?? ""}
-                      onChange={(e) =>
-                        handleQuestionsCountChange(id, e.target.value)
-                      }
-                      style={{ marginLeft: 8, width: 120, padding: 6 }}
-                    />
-                  </label>
+            {/* Timings */}
+            <div className="flex flex-wrap gap-4">
+              <label className="flex-1 min-w-[240px] font-medium text-gray-700">
+                Start Time
+                <input
+                  type="datetime-local"
+                  value={startTime}
+                  onChange={(e) => setStartTime(e.target.value)}
+                  className="mt-1 block w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-cyan-400"
+                />
+              </label>
+
+              <label className="flex-1 min-w-[240px] font-medium text-gray-700">
+                End Time
+                <input
+                  type="datetime-local"
+                  value={endTime}
+                  onChange={(e) => setEndTime(e.target.value)}
+                  className="mt-1 block w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-cyan-400"
+                />
+              </label>
+
+              <div className="flex-1 min-w-[160px]">
+                <div className="font-medium text-gray-700">
+                  Total Time (mins)
                 </div>
-              );
-            })}
-          </div>
-        )}
+                <div className="mt-1 px-3 py-2 border rounded-md bg-gray-50">
+                  {totalTime ?? "—"}
+                </div>
+              </div>
+            </div>
 
-        {submitError && (
-          <div style={{ color: "red", marginBottom: 12 }}>{submitError}</div>
-        )}
+            {/* Sections Multi-select */}
+            <div>
+              <label className="block font-medium text-gray-700">
+                Sections (hold Ctrl/Cmd or Shift to multi-select)
+                <select
+                  multiple
+                  value={selectedSectionIds.map(String)}
+                  onChange={handleSectionsChange}
+                  size={Math.min(8, Math.max(4, sections.length))}
+                  className="mt-1 block w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-cyan-400"
+                >
+                  {sections.map((s) => (
+                    <option key={s.sectionId} value={String(s.sectionId)}>
+                      {s.sectionName} — {s.description}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
 
-        <button type="submit" disabled={submitting}>
-          {submitting ? "Creating…" : "Create Exam"}
-        </button>
-      </form>
+            {/* Questions per Section */}
+            {selectedSectionIds.length > 0 && (
+              <div className="border rounded-lg p-4 bg-gray-50">
+                <h3 className="font-semibold text-cyan-700 mb-2">
+                  Questions per Selected Section
+                </h3>
+                {selectedSectionIds.map((id) => {
+                  const sec = sections.find((s) => s.sectionId === id);
+                  return (
+                    <div
+                      key={id}
+                      className="flex items-center gap-4 py-2 border-b border-dashed last:border-0"
+                    >
+                      <div className="min-w-[220px] font-medium text-gray-800">
+                        {sec ? `${sec.sectionName}` : `Section ${id}`}
+                      </div>
+                      <label className="font-medium text-gray-700 flex items-center gap-2">
+                        Questions Count
+                        <input
+                          type="number"
+                          min={1}
+                          step={1}
+                          value={questionsCountBySection[id] ?? ""}
+                          onChange={(e) =>
+                            handleQuestionsCountChange(id, e.target.value)
+                          }
+                          className="px-3 py-1 border rounded-md w-28 focus:ring-2 focus:ring-cyan-400"
+                        />
+                      </label>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
 
-      {createdExamId != null && (
+            {/* Error */}
+            {submitError && <div className="text-red-600">{submitError}</div>}
+
+            {/* Submit */}
+            <button
+              type="submit"
+              disabled={submitting}
+              className="bg-cyan-600 hover:bg-cyan-700 text-white font-medium px-5 py-2 rounded-md disabled:opacity-60 transition-colors"
+            >
+              {submitting ? "Creating…" : "Create Exam"}
+            </button>
+          </form>
+        </div>
+
+        {/* Right: Assign panel (visible after creation) */}
         <div
-          style={{
-            marginTop: 16,
-            borderTop: "1px solid #eee",
-            paddingTop: 12,
-          }}
+          className={`${createdExamId != null ? "block" : "hidden"} lg:block`}
         >
-          <div>
-            <strong>Exam created with ID:</strong> {createdExamId}
-          </div>
-          <div style={{ marginTop: 24 }}>
-            <AssignExam examId={createdExamId} />
+          <div className="bg-white rounded-lg shadow p-6 lg:sticky lg:top-6">
+            <h3 className="text-lg font-semibold text-cyan-700 mb-4">
+              Assign Candidates
+            </h3>
+            {createdExamId == null ? (
+              <p className="text-gray-600">
+                Create an exam to begin assigning candidates.
+              </p>
+            ) : (
+              <AssignExam examId={createdExamId} />
+            )}
           </div>
         </div>
-      )}
+        <div>
+          {" "}
+          <Link
+            to="/exam/assign"
+            className="inline-flex items-center gap-2 rounded-md bg-cyan-600 px-4 py-2 text-white font-semibold shadow-sm hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2"
+          >
+            {" "}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            >
+              {" "}
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 4.5v15m7.5-7.5h-15"
+              />{" "}
+            </svg>{" "}
+            Assign{" "}
+          </Link>{" "}
+        </div>
+      </div>
     </div>
   );
 }

@@ -18,36 +18,24 @@ const Login = () => {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm({
-    mode: "onBlur",
-  });
+  } = useForm({ mode: "onBlur" });
 
   const onSubmit = async (data) => {
     try {
       setIsSubmitting(true);
       setSubmitError("");
 
-      // Call login API
       const response = await candidateAPI.login(data);
-
-      console.log("Login successful:", response);
-
-      // Store auth data in localStorage
       if (response.token) {
         localStorage.setItem("token", response.token);
-        // Note: Backend response structure might vary, adjust as needed
         localStorage.setItem("candidateId", response.candidateId || "N/A");
 
         const decoded = jwtDecode(response.token);
-        console.log("Decoded:", decoded);
-        console.log("Candidate ID:", decoded.candidateId);
-
         navigate(`/exam/${decoded.candidateId}/candidateexams`);
       } else {
         throw new Error("No token received from server");
       }
     } catch (error) {
-      console.error("Login error:", error);
       setSubmitError(error.message);
     } finally {
       setIsSubmitting(false);
@@ -57,7 +45,6 @@ const Login = () => {
   return (
     <Layout title="Sign In to Your Account">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
-        {/* Email */}
         <Input
           label="Email Address"
           type="email"
@@ -72,22 +59,26 @@ const Login = () => {
           placeholder="Enter your email address"
           autoComplete="email"
           required
+          className="mt-1"
+          inputClassName="px-3 py-2 border rounded-md focus:ring-2 focus:ring-cyan-400 w-full"
+          labelClassName="block font-medium text-gray-700"
+          errorClassName="text-sm text-red-600 mt-1"
         />
 
-        {/* Password */}
         <Input
           label="Password"
           type="password"
-          {...register("password", {
-            required: "Password is required",
-          })}
+          {...register("password", { required: "Password is required" })}
           error={errors.password?.message}
           placeholder="Enter your password"
           autoComplete="current-password"
           required
+          className="mt-1"
+          inputClassName="px-3 py-2 border rounded-md focus:ring-2 focus:ring-cyan-400 w-full"
+          labelClassName="block font-medium text-gray-700"
+          errorClassName="text-sm text-red-600 mt-1"
         />
 
-        {/* Submit Error */}
         {submitError && (
           <div className="bg-red-50 border border-red-200 rounded-md p-4">
             <div className="flex">
@@ -96,6 +87,7 @@ const Login = () => {
                   className="h-5 w-5 text-red-400"
                   viewBox="0 0 20 20"
                   fill="currentColor"
+                  aria-hidden="true"
                 >
                   <path
                     fillRule="evenodd"
@@ -113,24 +105,22 @@ const Login = () => {
           </div>
         )}
 
-        {/* Submit Button */}
         <Button
           type="submit"
           loading={isSubmitting}
           disabled={isSubmitting}
-          className="w-full"
+          className="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-medium rounded-md py-2 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-400 disabled:opacity-60"
           size="lg"
         >
           {isSubmitting ? "Signing In..." : "Sign In"}
         </Button>
 
-        {/* Register Link */}
         <div className="text-center">
           <p className="text-sm text-gray-600">
-            Don't have an account?{" "}
+            Don’t have an account?{" "}
             <Link
               to="/registration/register"
-              className="font-medium text-primary-600 hover:text-primary-500 focus:outline-none focus:underline"
+              className="font-medium text-cyan-700 hover:text-cyan-800 focus:outline-none focus:underline"
             >
               Create one here
             </Link>
