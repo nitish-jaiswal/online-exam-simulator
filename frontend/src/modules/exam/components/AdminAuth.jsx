@@ -243,17 +243,10 @@ const AdminAuth = () => {
   return (
     <div className="w-full max-w-sm mx-auto mt-14 p-6 bg-white shadow-lg rounded-lg text-center font-sans">
       <div className="flex justify-around mb-6">
-        <button
-          className={`px-5 py-2 rounded-md transition-colors duration-200 ${
-            activeTab === "login"
-              ? "bg-cyan-500 text-white"
-              : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-          }`}
-          onClick={() => setActiveTab("login")}
-        >
-          Login
-        </button>
-        <button
+        <div className={`px-5 py-2 rounded-md transition-colors duration-200`}>
+          Admin Login
+        </div>
+        {/* <button
           className={`px-5 py-2 rounded-md transition-colors duration-200 ${
             activeTab === "register"
               ? "bg-cyan-500 text-white"
@@ -262,37 +255,37 @@ const AdminAuth = () => {
           onClick={() => setActiveTab("register")}
         >
           Register
-        </button>
+        </button> */}
       </div>
-
-      {activeTab === "login" ? (
-        <form onSubmit={handleLogin} className="flex flex-col gap-4">
-          <input
-            type="text"
-            name="username"
-            placeholder="Username"
-            value={formData.username}
-            onChange={handleChange}
-            required
-            className="px-4 py-2 border rounded-md focus:ring-2 focus:ring-cyan-400 focus:outline-none"
-          />
-          <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            value={formData.password}
-            onChange={handleChange}
-            required
-            className="px-4 py-2 border rounded-md focus:ring-2 focus:ring-cyan-400 focus:outline-none"
-          />
-          <button
-            type="submit"
-            className="bg-cyan-600 hover:bg-cyan-700 text-white py-2 rounded-md transition-colors"
-          >
-            Login
-          </button>
-        </form>
-      ) : (
+      {/* 
+      {activeTab === "login" ? ( */}
+      <form onSubmit={handleLogin} className="flex flex-col gap-4">
+        <input
+          type="text"
+          name="username"
+          placeholder="Username"
+          value={formData.username}
+          onChange={handleChange}
+          required
+          className="px-4 py-2 border rounded-md focus:ring-2 focus:ring-cyan-400 focus:outline-none"
+        />
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          value={formData.password}
+          onChange={handleChange}
+          required
+          className="px-4 py-2 border rounded-md focus:ring-2 focus:ring-cyan-400 focus:outline-none"
+        />
+        <button
+          type="submit"
+          className="bg-cyan-600 hover:bg-cyan-700 text-white py-2 rounded-md transition-colors"
+        >
+          Login
+        </button>
+      </form>
+      {/* ) : (
         <form onSubmit={handleRegister} className="flex flex-col gap-4">
           <input
             type="text"
@@ -328,7 +321,7 @@ const AdminAuth = () => {
             Register
           </button>
         </form>
-      )}
+      )} */}
 
       {message && (
         <p className="mt-4 text-sm font-medium text-green-600">{message}</p>
