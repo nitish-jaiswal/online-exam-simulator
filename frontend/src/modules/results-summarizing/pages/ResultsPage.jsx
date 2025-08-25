@@ -108,7 +108,7 @@ const ResultsPage = () => {
         <button
           disabled={currentPage === 1}
           onClick={() => handlePageChange(currentPage - 1)}
-          className="px-4 py-2 mx-2 bg-blue-600 text-white rounded disabled:bg-gray-300"
+          className="px-4 py-2 mx-2 bg-cyan-600 text-white rounded disabled:bg-gray-300"
         >
           Previous
         </button>
@@ -118,7 +118,7 @@ const ResultsPage = () => {
             onClick={() => handlePageChange(page)}
             className={`px-4 py-2 mx-2 rounded ${
               currentPage === page
-                ? "bg-blue-600 text-white"
+                ? "bg-cyan-600 text-white"
                 : "bg-gray-200 text-blue-600"
             }`}
           >
@@ -128,7 +128,7 @@ const ResultsPage = () => {
         <button
           disabled={currentPage === totalPages}
           onClick={() => handlePageChange(currentPage + 1)}
-          className="px-4 py-2 mx-2 bg-blue-600 text-white rounded disabled:bg-gray-300"
+          className="px-4 py-2 mx-2 bg-cyan-600 text-white rounded disabled:bg-gray-300"
         >
           Next
         </button>
@@ -136,46 +136,57 @@ const ResultsPage = () => {
     );
   };
 
-  return (
-    <div className="p-6">
-      <h1 className="text-3xl font-bold mb-9 text-center text-blue-600">Candidate Results</h1>
+      return (
+  <div className="p-6">
+    {/* Title */}
+    <h1 className="text-3xl font-bold mb-10 text-center text-cyan-600">
+      Candidate Results
+    </h1>
 
-      {/* Search Bar */}
-      <SearchBar searchQuery={searchQuery} handleSearchChange={handleSearchChange} />
+    {/* Filters Row */}
+    <div className="flex flex-wrap items-center justify-between gap-4 mb-6 bg-cyan-50 p-4 rounded-lg shadow">
+      
+      {/* Left group: Search */}
+      <div className="flex-1 max-w-xs">
+        <input
+          type="text"
+          placeholder="Search by Candidate..."
+          value={searchQuery}
+          onChange={handleSearchChange}
+          className="w-full h-11 px-4 border border-cyan-300 rounded-lg shadow-sm focus:ring-2 focus:ring-cyan-400 focus:outline-none"
+        />
+      </div>
 
-      {/* Exam Dropdown */}
-      <ExamDropdown onSelectExam={handleSelectExam} />
+      {/* Middle group: Exam + Batch */}
+      <div className="flex items-center gap-3">
+        {/* Exam Dropdown */}
+        <ExamDropdown
+          onSelectExam={handleSelectExam}
+          className="h-11 px-3 border border-cyan-300 rounded-lg shadow-sm focus:ring-2 focus:ring-cyan-400"
+        />
 
-      {/* Batch Dropdown */}
-      {selectedExam && (
-        <div>
-          <h2>Choose a Batch for {selectedExam.examName}</h2>
-          <select onChange={handleSelectBatch} disabled={!selectedExam}>
-            <option value="">Select a Batch</option>
-            {selectedExam.batches.map((batch) => (
-              <option key={batch.examId} value={batch.examId}>
-                {`${batch.startTime} - ${batch.endTime}`}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
+        {/* Batch Dropdown */}
+        <select
+          onChange={handleSelectBatch}
+          disabled={!selectedExam}
+          className="h-11 px-3 border border-cyan-300 rounded-lg shadow-sm focus:ring-2 focus:ring-cyan-400"
+        >
+          <option value="">Select a Batch</option>
+          {selectedExam?.batches.map((batch) => (
+            <option key={batch.examId} value={batch.examId}>
+              {`${batch.startTime} - ${batch.endTime}`}
+            </option>
+          ))}
+        </select>
+      </div>
 
-      {/* Top N Filter */}
-      <div className="flex items-center p-6">
-        <label htmlFor="topFilter" className="mr-2 text-sm font-medium">
-          {topFilter === "custom"
-            ? `Top ${customTopFilter} Results`
-            : topFilter > 0
-            ? `Top ${topFilter} Results`
-            : "Results"}
-        </label>
-
+      {/* Right group: Top N Filter */}
+      <div className="flex items-center ml-auto">
         <select
           id="topFilter"
           value={topFilter === 0 ? "" : topFilter}
           onChange={handleTopFilterChange}
-          className="p-2 border rounded"
+          className="h-11 px-3 border border-cyan-300 rounded-lg shadow-sm focus:ring-2 focus:ring-cyan-400"
         >
           <option value="">All Results</option>
           {[5, 10, 15].map((num) => (
@@ -183,7 +194,7 @@ const ResultsPage = () => {
               Top {num}
             </option>
           ))}
-          <option value="custom">Custom Number</option>
+          <option value="custom">Custom</option>
         </select>
 
         {topFilter === "custom" && (
@@ -191,70 +202,63 @@ const ResultsPage = () => {
             type="number"
             value={customTopFilter}
             onChange={(e) => setCustomTopFilter(Number(e.target.value))}
-            placeholder="Enter custom number"
-            className="ml-4 p-2 border rounded"
+            placeholder="Enter number"
+            className="ml-2 h-11 px-3 border border-cyan-300 rounded-lg shadow-sm w-24 focus:ring-2 focus:ring-cyan-400"
           />
         )}
       </div>
+    </div>
 
-      
+    {/* Loading/Error */}
+    {loadingResults && <p>Loading results...</p>}
+    {error && <p className="text-red-600">{error}</p>}
 
-      
-      {/* Show loading state */}
-      {loadingResults && <p>Loading results...</p>}
-
-      {/* Show error state */}
-      {error && <p>{error}</p>}
-
-      {/* Show results in table */}
-      {currentResults.length > 0 ? (
-        <table className="min-w-full table-auto border-collapse border border-gray-200">
-          <thead>
-            <tr className="bg-blue-100">
-              <th className="border px-6 py-3 text-left text-sm font-medium text-gray-700">First Name</th>
-              <th className="border px-6 py-3 text-left text-sm font-medium text-gray-700">Last Name</th>
-              <th className="border px-6 py-3 text-left text-sm font-medium text-gray-700">Email</th>
-              {/* Add dynamic columns for sections */}
-              {results && Object.keys(results.sections).map((section, idx) => (
-                <th key={idx} className="border px-6 py-3 text-left text-sm font-medium text-gray-700">{section}</th>
+    {/* Results Table */}
+    {currentResults.length > 0 ? (
+      <table className="min-w-full table-auto border-collapse border border-gray-200 rounded-lg overflow-hidden shadow">
+        <thead>
+          <tr className="bg-cyan-100 text-cyan-800">
+            <th className="border px-6 py-3 text-left">First Name</th>
+            <th className="border px-6 py-3 text-left">Last Name</th>
+            <th className="border px-6 py-3 text-left">Email</th>
+            {results &&
+              Object.keys(results.sections).map((section, idx) => (
+                <th key={idx} className="border px-6 py-3 text-left">
+                  {section}
+                </th>
               ))}
-              <th className="border px-6 py-3 text-left text-sm font-medium text-gray-700">Total Score</th>
+            <th className="border px-6 py-3 text-left">Total Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          {currentResults.map((candidate) => (
+            <tr key={candidate.candidateId} className="hover:bg-cyan-50">
+              <td className="border px-6 py-3">{candidate.firstName}</td>
+              <td className="border px-6 py-3">{candidate.lastName}</td>
+              <td className="border px-6 py-3">{candidate.email}</td>
+              {Object.keys(results.sections).map((section) => (
+                <td key={section} className="border px-6 py-3">
+                  {candidate.sectionScores[section]?.score || 0}
+                </td>
+              ))}
+              <td className="border px-6 py-3">{candidate.totalScore}</td>
             </tr>
-          </thead>
-          <tbody>
-            {currentResults.map((candidate) => (
-              <tr key={candidate.candidateId} className="hover:bg-gray-50">
-                <td className="border px-6 py-3 text-sm font-medium text-gray-700">{candidate.firstName}</td>
-                <td className="border px-6 py-3 text-sm font-medium text-gray-700">{candidate.lastName}</td>
-                <td className="border px-6 py-3 text-sm font-medium text-gray-700">{candidate.email}</td>
-                {/* Display section scores */}
-                {Object.keys(results.sections).map((section) => (
-                  <td key={section} className="border px-6 py-3 text-sm font-medium text-gray-700">
-                    {candidate.sectionScores[section]?.score || 0}
-                  </td>
-                ))}
-                <td className="border px-6 py-3 text-sm font-medium text-gray-700">{candidate.totalScore}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      ) : (
-        <p>No results found</p>
-      )}
+          ))}
+        </tbody>
+      </table>
+    ) : (
+      <p>No results found</p>
+    )}
 
-      {/* Pagination */}
-      {renderPagination()}
-
-      {/* Results Per Page Dropdown */}
-      <div className="flex items-center mb-4">
-        <label htmlFor="resultsPerPage" className="mr-2 text-sm font-medium">
-          Results per Page:
-        </label>
+    {/* Pagination & Per Page */}
+    <div className="flex justify-between items-center mt-4">
+      {/* Per Page bottom-left */}
+      <div className="flex items-center">
+        <label className="mr-2 text-sm font-medium">Per Page:</label>
         <select
-          id="resultsPerPage"
           value={resultsPerPage}
           onChange={handleResultsPerPageChange}
-          className="p-2 border rounded"
+          className="h-10 px-3 border border-cyan-300 rounded-lg shadow-sm focus:ring-2 focus:ring-cyan-400"
         >
           {[5, 10, 15, 20].map((num) => (
             <option key={num} value={num}>
@@ -264,9 +268,14 @@ const ResultsPage = () => {
         </select>
       </div>
 
-      
+      {/* Pagination bottom-right */}
+      {renderPagination()}
     </div>
-  );
+  </div>
+);
+
+
+
 };
 
 export default ResultsPage;
