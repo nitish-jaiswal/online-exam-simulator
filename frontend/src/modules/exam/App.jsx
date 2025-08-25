@@ -5,6 +5,7 @@ import ExamCandidateAssignment from "./components/AssignExam.jsx";
 import CandidateExams from "./components/CandidateExams.jsx";
 import QuestionsPage from "./components/QuestionPage.jsx";
 import { isSuperAdmin, isCandidate } from "../../auth.js";
+import AdminRegister from "./components/AdminRegister.jsx";
 
 export default function ExamApp() {
   const showAdmin = isSuperAdmin();
@@ -59,14 +60,20 @@ export default function ExamApp() {
       <Routes>
         <Route index element={<div>Select an exam action above.</div>} />
         <Route path="login" element={<AdminAuth />} />
-        <Route path="create" element={<ExamCreation />} />
-        <Route path="assign" element={<ExamCandidateAssignment />} />
+        {isSuperAdmin() && <Route path="create" element={<ExamCreation />} />}
+        {isSuperAdmin() && (
+          <Route path="assign" element={<ExamCandidateAssignment />} />
+        )}
+
         <Route
           path=":candidateId/candidateexams"
           element={<CandidateExams />}
         />
         <Route path=":candidateExamId/questions" element={<QuestionsPage />} />
         <Route path="*" element={<Navigate to="." replace />} />
+        {isSuperAdmin() && (
+          <Route path="adminregister" element={<AdminRegister />} />
+        )}
       </Routes>
     </div>
   );
