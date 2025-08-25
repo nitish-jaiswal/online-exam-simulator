@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Entity
 @Table(name = "Exams")
@@ -30,15 +31,21 @@ public class Exam {
     @OneToMany(mappedBy = "exam", cascade = CascadeType.ALL)
     private List<ExamSection> examSections; // This links the exam to its sections
 
-    public Exam() {}
+    @OneToMany(mappedBy = "exam", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ExamAssignment> assignments;
+
+    public Exam() {
+    }
 
     // Constructor with arguments
-    public Exam(String examName, String description, Integer totalTime, LocalDateTime startTime, LocalDateTime endTime) {
+    public Exam(String examName, String description, Integer totalTime, LocalDateTime startTime, LocalDateTime endTime,List<ExamSection> examSections, List<ExamAssignment> assignments) {
         this.examName = examName;
         this.description = description;
         this.totalTime = totalTime;
         this.startTime = startTime;
         this.endTime = endTime;
+        this.examSections=examSections;
+        this.assignments=assignments;
     }
 
     // Getters and setters
@@ -98,5 +105,15 @@ public class Exam {
 
     public void setExamSections(List<ExamSection> examSections) {
         this.examSections = examSections;
+    }
+
+
+
+    public List<ExamAssignment> getAssignments() {
+        return assignments;
+    }
+
+    public void setAssignments(List<ExamAssignment> assignments) {
+        this.assignments = assignments;
     }
 }
