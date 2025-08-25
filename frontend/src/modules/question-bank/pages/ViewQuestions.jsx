@@ -10,7 +10,7 @@ export default function ViewQuestions() {
   const [sortBy, setSortBy] = useState("asc");
   const [selectedSections, setSelectedSections] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
-  const pageSize = 10;
+  const pageSize = 12;
 
   const fetchData = async () => {
     try {
@@ -43,8 +43,7 @@ export default function ViewQuestions() {
   }, []);
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this question?"))
-      return;
+    if (!window.confirm("Are you sure you want to delete this question?")) return;
     await axios.delete(`http://localhost:8080/questions/${id}`);
     setQuestions((prev) => prev.filter((q) => q.questionId !== id));
   };
@@ -61,13 +60,10 @@ export default function ViewQuestions() {
     fetchData();
   };
 
-  // Filtering + Sorting
   const filtered = questions
     .filter((q) => q.questionText.toLowerCase().includes(search.toLowerCase()))
     .filter((q) =>
-      selectedSections.length === 0
-        ? true
-        : selectedSections.includes(q.section)
+      selectedSections.length === 0 ? true : selectedSections.includes(q.section)
     )
     .sort((a, b) =>
       sortBy === "asc"
@@ -82,9 +78,7 @@ export default function ViewQuestions() {
   return (
     <div className="p-8 bg-cyan-50 overflow-x-hidden">
       {/* Header */}
-      <h1 className="text-3xl font-bold mb-6 text-cyan-700">
-        📚 Question Bank
-      </h1>
+      <h1 className="text-3xl font-bold mb-6 text-cyan-700">📚 Question Bank</h1>
 
       {/* Controls */}
       <ControlsBar
@@ -97,14 +91,8 @@ export default function ViewQuestions() {
         setSelectedSections={setSelectedSections}
       />
 
-      {/* Questions grid: max 4 cols, fixed row height for uniform small tiles */}
-      <div
-        className="
-          grid gap-4
-          grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-
-          [grid-auto-rows:11rem]
-        "
-      >
+      {/* Questions grid: max 4 cols, natural row height */}
+      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {paginated.map((q) => (
           <QuestionCard
             key={q.questionId}
@@ -115,8 +103,9 @@ export default function ViewQuestions() {
         ))}
       </div>
 
+      
       {/* Pagination */}
-      <div className="flex justify-center mt-8 gap-2">
+      <div className="flex justify-center mt-8 gap-2 flex-wrap">
         <button
           disabled={currentPage === 1}
           onClick={() => setCurrentPage((p) => p - 1)}
@@ -125,19 +114,60 @@ export default function ViewQuestions() {
           ⬅ Prev
         </button>
 
-        {Array.from({ length: totalPages }, (_, i) => (
-          <button
-            key={i + 1}
-            onClick={() => setCurrentPage(i + 1)}
-            className={`px-4 py-2 border rounded-lg shadow-sm transition ${
-              currentPage === i + 1
-                ? "bg-cyan-600 text-white border-cyan-600"
-                : "bg-white border-cyan-300 text-cyan-700 hover:bg-cyan-100"
-            }`}
-          >
-            {i + 1}
-          </button>
-        ))}
+        {(() => {
+          const pages = [];
+          const maxPagesToShow = 5;
+        
+          if (totalPages <= maxPagesToShow) {
+            // show all pages if small
+            for (let i = 1; i <= totalPages; i++) {
+              pages.push(i);
+            }
+          } else {
+            // Always show first page
+            pages.push(1);
+          
+            // Left dots
+            if (currentPage > 3) {
+              pages.push("...");
+            }
+          
+            // Pages around current
+            const start = Math.max(2, currentPage - 1);
+            const end = Math.min(totalPages - 1, currentPage + 1);
+            for (let i = start; i <= end; i++) {
+              pages.push(i);
+            }
+          
+            // Right dots
+            if (currentPage < totalPages - 2) {
+              pages.push("...");
+            }
+          
+            // Always show last page
+            pages.push(totalPages);
+          }
+        
+          return pages.map((p, i) =>
+            p === "..." ? (
+              <span key={i} className="px-3 py-2 text-gray-500 select-none">
+                ...
+              </span>
+            ) : (
+              <button
+                key={p}
+                onClick={() => setCurrentPage(p)}
+                className={`px-4 py-2 border rounded-lg shadow-sm transition ${
+                  currentPage === p
+                    ? "bg-cyan-600 text-white border-cyan-600"
+                    : "bg-white border-cyan-300 text-cyan-700 hover:bg-cyan-100"
+                }`}
+              >
+                {p}
+              </button>
+            )
+          );
+        })()}
 
         <button
           disabled={currentPage === totalPages}
@@ -147,6 +177,7 @@ export default function ViewQuestions() {
           Next ➝
         </button>
       </div>
+
     </div>
   );
 }
