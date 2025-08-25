@@ -12,9 +12,13 @@ export default function ChoicesForm({ questionId, onDone }) {
     }));
 
     try {
-      await axios.post(`http://localhost:8080/choices?questionId=${questionId}`, payload, {
-        headers: { "Content-Type": "application/json" }
-      });
+      await axios.post(
+        `http://localhost:8080/choices?questionId=${questionId}`,
+        payload,
+        {
+          headers: { "Content-Type": "application/json" },
+        }
+      );
       onDone();
 
       setChoices(["", "", "", ""]);
@@ -26,11 +30,12 @@ export default function ChoicesForm({ questionId, onDone }) {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5 bg-white p-6 rounded-lg shadow-md">
       {choices.map((c, i) => (
-        <div key={i} className="flex items-center gap-2">
+        <div key={i} className="flex items-center gap-3">
+          {/* Choice input */}
           <input
-            className="border p-2 flex-1"
+            className="border border-cyan-300 rounded-lg p-3 flex-1 focus:ring-2 focus:ring-cyan-400 focus:outline-none shadow-sm"
             placeholder={`Option ${String.fromCharCode(65 + i)}`}
             value={c}
             onChange={(e) =>
@@ -41,21 +46,27 @@ export default function ChoicesForm({ questionId, onDone }) {
               })
             }
           />
-          <input
-            type="radio"
-            name="correct"
-            checked={correct === i}
-            onChange={() => setCorrect(i)}
-          />
-          Correct
+
+          {/* Correct radio */}
+          <label className="flex items-center gap-2 text-gray-700">
+            <input
+              type="radio"
+              name="correct"
+              checked={correct === i}
+              onChange={() => setCorrect(i)}
+              className="accent-cyan-600 w-4 h-4"
+            />
+            <span className="text-sm">Correct</span>
+          </label>
         </div>
       ))}
 
+      {/* Submit button */}
       <button
         onClick={handleSubmit}
-        className="bg-green-500 text-white px-4 py-2 rounded"
+        className="w-full bg-cyan-600 text-white py-3 rounded-lg shadow hover:bg-cyan-700 transition"
       >
-        Submit
+        Submit Choices
       </button>
     </div>
   );
