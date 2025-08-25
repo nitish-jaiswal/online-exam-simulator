@@ -1,36 +1,85 @@
-import { BrowserRouter, Routes, Route, Link, Navigate } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+  Navigate,
+  useLocation,
+} from "react-router-dom";
 import QuestionBankApp from "./modules/question-bank/App.jsx";
 import RegistrationApp from "./modules/registration/App.jsx";
 import ExamApp from "./modules/exam/App.jsx";
 import ResultsSummarizingApp from "./modules/results-summarizing/App.jsx";
+import LogoutButton from "./LogoutButton.jsx";
+import WelcomePage from "./WelcomePage.jsx";
+import AdminDashboard from "./modules/AdminDashboard.jsx";
+import AdminAuth from "./modules/exam/components/AdminAuth.jsx";
+
+// Optional: helper to style active link (kept simple here)
+function NavBar() {
+  const location = useLocation();
+  const isHome = location.pathname === "/" || location.pathname === "/welcome";
+
+  return (
+    <header className="sticky top-0 z-20 bg-white border-b border-gray-200">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+        {/* Left: Home with logo (choose either image OR video) */}
+        <Link
+          to="/welcome"
+          className="group inline-flex items-center gap-3 text-gray-900 hover:text-cyan-700 transition-colors focus:outline-none"
+          aria-label="Home"
+        >
+          <div className="h-14 w-14 rounded-full border border-cyan-400 bg-white shadow-[0_0_0_3px_rgba(6,182,212,1)] grid place-items-center">
+            {" "}
+            <span className="text-xs font-extrabold tracking-wide text-cyan-600">
+              {" "}
+              SMART{" "}
+            </span>{" "}
+          </div>
+        </Link>
+
+        {/* Right: Logout */}
+        <div className="flex items-center gap-2 text-sm sm:text-base font-semibold text-cyan-700">
+          {/* LogoutButton should already handle clearing storage and routing; keep original behavior */}
+          <LogoutButton />
+        </div>
+      </nav>
+    </header>
+  );
+}
 
 export default function App() {
   return (
     <BrowserRouter>
-      <nav
-        style={{
-          display: "flex",
-          gap: "1rem",
-          padding: "1rem",
-          background: "#f8f9fa",
-        }}
-      >
-        <Link to="/question-bank">Question Bank (Admin)</Link>
-        <Link to="/registration">Registration (Candidates)</Link>
-        <Link to="/exam">Exam (Admin)</Link>
-        <Link to="/results-summarizing">Results Summary (Candidates)</Link>
-      </nav>
+      <NavBar />
 
       <Routes>
-        <Route path="/" element={<div style={{ padding: 16 }}>Select a module above.</div>} />
-        <Route path="/question-bank/*" element={<QuestionBankApp />} />
+        {/* Landing: Welcome Page */}
+        <Route path="/" element={<WelcomePage />} />
+
+        {/* Candidate flows (login/register inside RegistrationApp) */}
         <Route path="/registration/*" element={<RegistrationApp />} />
+
+        {/* Admin auth + dashboard */}
+        <Route path="/admin/login" element={<AdminAuth />} />
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+
+        {/* Admin modules */}
+        <Route path="/question-bank/*" element={<QuestionBankApp />} />
         <Route path="/exam/*" element={<ExamApp />} />
+
+        {/* Candidate results */}
+        <Route
+          path="/results-summarizing/*"
+          element={<ResultsSummarizingApp />}
+        />
+
+        {/* Explicit Welcome route if bookmarked */}
+        <Route path="/welcome" element={<WelcomePage />} />
+
+        {/* Optional fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
-        <Route path="/results-summarizing/*" element={<ResultsSummarizingApp />} />
       </Routes>
     </BrowserRouter>
   );
 }
-
-
