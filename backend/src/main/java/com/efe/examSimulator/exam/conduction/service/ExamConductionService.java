@@ -8,6 +8,9 @@ import org.springframework.stereotype.Service;
 import com.efe.examSimulator.exam.creation.models.CandidateExam.ExamStatus;
 
 
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -62,14 +65,21 @@ public class ExamConductionService {
                 .build();
     }
 
-    // Update exam status for a candidate
     public void updateExamStatus(Integer candidateExamId, ExamStatusUpdateDto dto) {
         CandidateExam candidateExam = candidateExamRepository.findById(candidateExamId)
                 .orElseThrow(() -> new RuntimeException("CandidateExam not found"));
 
         candidateExam.setStatus(ExamStatus.valueOf(dto.getStatus()));
+
+        if ("Started".equalsIgnoreCase(dto.getStatus()) && dto.getStartedAt() != null) {
+            candidateExam.setStartTime(Timestamp.valueOf(
+                    LocalDateTime.parse(dto.getStartedAt(), DateTimeFormatter.ISO_DATE_TIME)
+            ).toLocalDateTime());
+        }
+
         candidateExamRepository.save(candidateExam);
     }
+
 
     // Fetch questions for the candidate's exam
     public List<QuestionResponseDto> getQuestions(Integer candidateExamId) {
