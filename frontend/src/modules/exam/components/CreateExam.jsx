@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import AssignExam from "./AssignExam";
+import { Link } from "react-router-dom";
 
 function CreateExam() {
   const [loadingSections, setLoadingSections] = useState(true);
@@ -309,6 +310,32 @@ function CreateExam() {
               <AssignExam examId={createdExamId} />
             )}
           </div>
+        </div>
+        <div>
+          {" "}
+          <Link
+            to="/exam/assign"
+            className="inline-flex items-center gap-2 rounded-md bg-cyan-600 px-4 py-2 text-white font-semibold shadow-sm hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2"
+          >
+            {" "}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            >
+              {" "}
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 4.5v15m7.5-7.5h-15"
+              />{" "}
+            </svg>{" "}
+            Assign{" "}
+          </Link>{" "}
         </div>
       </div>
     </div>
