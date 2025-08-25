@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/exams")
-@CrossOrigin("*")
+@CrossOrigin(origins = "*")
 public class ExamAssignmentController {
 
     @Autowired
@@ -22,12 +22,12 @@ public class ExamAssignmentController {
      * @return ResponseEntity with success message
      */
     @PostMapping("/assign")
-    public ResponseEntity<Integer> assignExam(@RequestBody ExamAssignmentRequest request) {
+    public ResponseEntity<String> assignExam(@RequestBody ExamAssignmentRequest request) {
         // Call the service layer method
-        int id = examAssignmentService.assignExamToCandidate(request);
+        examAssignmentService.assignExamToCandidate(request);
 
         // Return the response message
-        return ResponseEntity.ok(id);
+        return ResponseEntity.ok("Exam assigned and Candidate exam created successfully.");
     }
 }
 

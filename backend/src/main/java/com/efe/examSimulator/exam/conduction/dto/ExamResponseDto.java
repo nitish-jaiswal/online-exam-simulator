@@ -24,7 +24,6 @@ public class ExamResponseDto {
     @AllArgsConstructor
     @Builder
     public static class SectionDto {
-        private Integer candidateExamId;
         private Integer sectionId;
         private String sectionName;
         private Integer questionsCount;

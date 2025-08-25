@@ -33,7 +33,7 @@ public class ExamAssignmentService {
      *
      * @param request the ExamAssignmentRequest object containing candidateId and examId
      */
-    public Integer assignExamToCandidate(ExamAssignmentRequest request) {
+    public void assignExamToCandidate(ExamAssignmentRequest request) {
         // Fetch candidate by ID
         Candidate candidate = candidateRepository.findById(request.getCandidateId())
                 .orElseThrow(() -> new RuntimeException("Candidate not found"));
@@ -52,7 +52,6 @@ public class ExamAssignmentService {
 
         examAssignmentRepository.save(examAssignment);
         candidateExamService.createCandidateExam(candidate, exam);
-        return examAssignment.getAssignmentId().intValue();
 
     }
 }

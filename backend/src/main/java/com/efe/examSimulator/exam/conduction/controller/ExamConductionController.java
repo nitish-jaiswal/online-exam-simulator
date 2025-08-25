@@ -21,7 +21,7 @@ public class ExamConductionController {
 
     @GetMapping("/{candidateId}/exam")
     public ResponseEntity<ExamResponseDto> getExam(@PathVariable Long candidateId) {
-        return ResponseEntity.ok(service.getExamForCandidate(candidateId));
+        return ResponseEntity.ok(service.getExamForCandidate(Math.toIntExact(candidateId)));
     }
 
     @PutMapping("/{candidateExamId}/exam")

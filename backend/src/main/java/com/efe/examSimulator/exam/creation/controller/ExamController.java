@@ -16,7 +16,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/exam")
-@CrossOrigin("*")
+@CrossOrigin(origins = "*")
 public class ExamController {
 
     @Autowired
@@ -29,7 +29,7 @@ public class ExamController {
     private SectionRepository sectionRepository;
 
     @PostMapping("/create")
-    public Integer createExam(@RequestBody CreateExamRequest createExamRequest) {
+    public String createExam(@RequestBody CreateExamRequest createExamRequest) {
 
         // Step 1: Create the Exam
         Exam exam = new Exam();
@@ -67,7 +67,7 @@ public class ExamController {
         examSectionRepository.saveAll(examSections);
 
         // Return a success message
-        return exam.getExamId();
+        return "Exam created successfully!";
     }
 }
 

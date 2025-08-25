@@ -179,7 +179,7 @@
 //       const candidate_exam_id = candidateExamId;
 
 //       // 1) Submit answers
-//       const submitUrl = `http://localhost:8080/${candidate_exam_id}/submit`;
+//       const submitUrl = `http://localhost:8082/${candidate_exam_id}/submit`;
 //       const resp = await fetch(submitUrl, {
 //         method: "POST",
 //         headers: {
@@ -616,8 +616,9 @@ function QuestionsPage({ duration = 60, candidateExamId }) {
 
     try {
       const candidate_exam_id = candidateExamId;
-      // 1) Submit answers (NOTE: using the port and path per your previous spec)
-      const submitUrl = `http://localhost:8081/${candidate_exam_id}/submit`;
+
+      // 1) Submit answers
+      const submitUrl = `http://localhost:8082/${candidate_exam_id}/submit`;
       const resp = await fetch(submitUrl, {
         method: "POST",
         headers: {
