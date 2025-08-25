@@ -9,6 +9,7 @@ import com.efe.examSimulator.exam.creation.models.CandidateExam.ExamStatus;
 
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -30,18 +31,38 @@ public class ExamConductionService {
         this.examRepository = examRepository;
     }
 
-    // Fetch exam details for a candidate
-    public ExamResponseDto getExamForCandidate(Integer candidateId) {
-        CandidateExam candidateExam = candidateExamRepository.findByCandidate_CandidateId(candidateId)
-                .orElseThrow(() -> new RuntimeException("Exam not found for candidate"));
+    public ExamResponseDto getExamForCandidate(Long candidateId) {
+        // Try to fetch IN_PROGRESS exam
+        List<CandidateExam> pendingExams = candidateExamRepository
+                .findByCandidate_CandidateIdAndStatus(candidateId, CandidateExam.ExamStatus.Pending);
 
-        Exam exam = candidateExam.getExam();
+        Optional<CandidateExam> opt = Optional.empty();
+        if (!pendingExams.isEmpty()) {
+            // If multiple, pick the most recent by startTime
+            opt = pendingExams.stream()
+                    .sorted((a, b) -> b.getStartTime().compareTo(a.getStartTime()))
+                    .findFirst();
+        }
+        // Fallback: most recent exam
+        if (opt.isEmpty()) {
+            opt = candidateExamRepository.findTopByCandidate_CandidateIdOrderByStartTimeDesc(candidateId);
+        }
 
-        // Fetch the assignment status
-        ExamAssignment assignment = examAssignmentRepository.findByExam_ExamIdAndCandidate_CandidateId(exam.getExamId(), candidateId)
-                .orElseThrow(() -> new RuntimeException("Assignment not found for candidate"));
+        CandidateExam ce = opt.orElseThrow(() -> new RuntimeException("Exam not found for candidate: " + candidateId));
 
-        // Fetch sections for the exam
+        Exam exam = ce.getExam();
+
+        // Fetch assignment status for this candidate (choose the matching assignment)
+        ExamAssignment assignment = exam.getAssignments().stream()
+                .filter(a -> {
+                    if (a.getCandidate() == null || a.getCandidate().getCandidateId() == null) return false;
+                    // compare numeric values safely
+                    return a.getCandidate().getCandidateId().longValue() == candidateId.longValue();
+                })
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("Assignment not found for candidate: " + candidateId));
+
+        // Fetch sections
         List<ExamResponseDto.SectionDto> sections = exam.getExamSections().stream()
                 .map(es -> ExamResponseDto.SectionDto.builder()
                         .sectionId(es.getSection().getSectionId())
@@ -55,12 +76,43 @@ public class ExamConductionService {
                 .description(exam.getDescription())
                 .startTime(exam.getStartTime() != null ? exam.getStartTime().toString() : null)
                 .endTime(exam.getEndTime() != null ? exam.getEndTime().toString() : null)
-                .status(candidateExam.getStatus().name())
-                .candidateExamId(candidateExam.getCandidateExamId())
+                .status(ce.getStatus().name())
+                .candidateExamId(ce.getCandidateExamId())
                 .assignmentStatus(assignment.getStatus().name())
                 .sections(sections)
                 .build();
     }
+//    // Fetch exam details for a candidate
+//    public ExamResponseDto getExamForCandidate(Integer candidateId) {
+//        CandidateExam candidateExam = candidateExamRepository.findByCandidate_CandidateId(candidateId)
+//                .orElseThrow(() -> new RuntimeException("Exam not found for candidate"));
+//
+//        Exam exam = candidateExam.getExam();
+//
+//        // Fetch the assignment status
+//        ExamAssignment assignment = examAssignmentRepository.findByExam_ExamIdAndCandidate_CandidateId(exam.getExamId(), candidateId)
+//                .orElseThrow(() -> new RuntimeException("Assignment not found for candidate"));
+//
+//        // Fetch sections for the exam
+//        List<ExamResponseDto.SectionDto> sections = exam.getExamSections().stream()
+//                .map(es -> ExamResponseDto.SectionDto.builder()
+//                        .sectionId(es.getSection().getSectionId())
+//                        .sectionName(es.getSection().getSectionName())
+//                        .questionsCount(es.getQuestionsCount())
+//                        .build())
+//                .collect(Collectors.toList());
+//
+//        return ExamResponseDto.builder()
+//                .examName(exam.getExamName())
+//                .description(exam.getDescription())
+//                .startTime(exam.getStartTime() != null ? exam.getStartTime().toString() : null)
+//                .endTime(exam.getEndTime() != null ? exam.getEndTime().toString() : null)
+//                .status(candidateExam.getStatus().name())
+//                .candidateExamId(candidateExam.getCandidateExamId())
+//                .assignmentStatus(assignment.getStatus().name())
+//                .sections(sections)
+//                .build();
+//    }
 
     // Update exam status for a candidate
     public void updateExamStatus(Integer candidateExamId, ExamStatusUpdateDto dto) {

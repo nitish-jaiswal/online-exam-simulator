@@ -4,15 +4,12 @@ import com.efe.examSimulator.exam.creation.dto.ExamAssignmentRequest;
 import com.efe.examSimulator.exam.creation.service.ExamAssignmentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
+import org.springframework.web.bind.annotation.*;
 
 
 @RestController
 @RequestMapping("/api/v1/exams")
+@CrossOrigin("*")
 public class ExamAssignmentController {
 
     @Autowired
@@ -25,12 +22,12 @@ public class ExamAssignmentController {
      * @return ResponseEntity with success message
      */
     @PostMapping("/assign")
-    public ResponseEntity<String> assignExam(@RequestBody ExamAssignmentRequest request) {
+    public ResponseEntity<Integer> assignExam(@RequestBody ExamAssignmentRequest request) {
         // Call the service layer method
-        examAssignmentService.assignExamToCandidate(request);
+        int id = examAssignmentService.assignExamToCandidate(request);
 
         // Return the response message
-        return ResponseEntity.ok("Exam assigned and Candidate exam created successfully.");
+        return ResponseEntity.ok(id);
     }
 }
 
