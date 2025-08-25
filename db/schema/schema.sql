@@ -197,28 +197,320 @@ INSERT INTO Questions (section_id, question_text, marks, question_type) VALUES
 (5, 'Which is the smallest continent?', 1, 'MCQ'),
 (5, 'What is the currency of Japan?', 1, 'MCQ');
 
--- =========================
--- Insert Choices (4 per question, 1 correct)
--- =========================
--- Example for first 2 Aptitude questions
+
+
+-- ============================================
+-- CHOICES FOR ALL QUESTIONS (200 rows)
+-- ============================================
+
+-- Aptitude Section (Q1–Q10)
 INSERT INTO Choices (question_id, choice_text, is_correct) VALUES
--- Q1: Profit Percentage
-(1, '20%', TRUE),
-(1, '25%', FALSE),
+-- Q1: Profit %
+(1, '25%', TRUE),
+(1, '20%', FALSE),
 (1, '30%', FALSE),
-(1, '50%', FALSE),
+(1, '15%', FALSE),
 
 -- Q2: Train length
-(2, '120 meters', TRUE),
+(2, '150 meters', TRUE),
+(2, '120 meters', FALSE),
+(2, '180 meters', FALSE),
 (2, '100 meters', FALSE),
-(2, '150 meters', FALSE),
-(2, '90 meters', FALSE);
 
--- Example for 1 Programming question
+-- Q3: Average
+(3, '5.5', TRUE),
+(3, '6.0', FALSE),
+(3, '4.5', FALSE),
+(3, '10', FALSE),
+
+-- Q4: Work problem
+(4, '16 days', TRUE),
+(4, '12 days', FALSE),
+(4, '10 days', FALSE),
+(4, '8 days', FALSE),
+
+-- Q5: CI
+(5, '1050', TRUE),
+(5, '1000', FALSE),
+(5, '1100', FALSE),
+(5, '950', FALSE),
+
+-- Q6: SI Rate
+(6, '6%', TRUE),
+(6, '5%', FALSE),
+(6, '8%', FALSE),
+(6, '10%', FALSE),
+
+-- Q7: Ratio numbers
+(7, '24 and 40', TRUE),
+(7, '18 and 46', FALSE),
+(7, '30 and 34', FALSE),
+(7, '20 and 44', FALSE),
+
+-- Q8: Number
+(8, '400', TRUE),
+(8, '200', FALSE),
+(8, '300', FALSE),
+(8, '500', FALSE),
+
+-- Q9: Boat downstream
+(9, '3 hours', TRUE),
+(9, '4 hours', FALSE),
+(9, '6 hours', FALSE),
+(9, '2 hours', FALSE),
+
+-- Q10: Rectangle area
+(10, '200', TRUE),
+(10, '180', FALSE),
+(10, '240', FALSE),
+(10, '300', FALSE);
+
+-- Logical Reasoning Section (Q11–Q20)
 INSERT INTO Choices (question_id, choice_text, is_correct) VALUES
--- Q21: Java Output
+-- Q11: Series
+(11, '30', TRUE),
+(11, '28', FALSE),
+(11, '26', FALSE),
+(11, '32', FALSE),
+
+-- Q12: Relations
+(12, 'Brother', TRUE),
+(12, 'Sister', FALSE),
+(12, 'Cousin', FALSE),
+(12, 'Uncle', FALSE),
+
+-- Q13: Code
+(13, 'EPH', TRUE),
+(13, 'EOF', FALSE),
+(13, 'ENF', FALSE),
+(13, 'DPG', FALSE),
+
+-- Q14: Odd
+(14, 'Carrot', TRUE),
+(14, 'Apple', FALSE),
+(14, 'Mango', FALSE),
+(14, 'Banana', FALSE),
+
+-- Q15: Angle
+(15, '7.5 degrees', TRUE),
+(15, '15 degrees', FALSE),
+(15, '30 degrees', FALSE),
+(15, '45 degrees', FALSE),
+
+-- Q16: Photo relation
+(16, 'Son', TRUE),
+(16, 'Brother', FALSE),
+(16, 'Cousin', FALSE),
+(16, 'Father', FALSE),
+
+-- Q17: Cost
+(17, 'Rs. 42', TRUE),
+(17, 'Rs. 36', FALSE),
+(17, 'Rs. 40', FALSE),
+(17, 'Rs. 45', FALSE),
+
+-- Q18: Last position
+(18, 'C', TRUE),
+(18, 'D', FALSE),
+(18, 'E', FALSE),
+(18, 'A', FALSE),
+
+-- Q19: Missing series
+(19, '28', TRUE),
+(19, '30', FALSE),
+(19, '32', FALSE),
+(19, '27', FALSE),
+
+-- Q20: Statement logic
+(20, 'Some roses are beautiful.', TRUE),
+(20, 'All flowers are roses.', FALSE),
+(20, 'All beautiful are roses.', FALSE),
+(20, 'None of the above', FALSE);
+
+-- Programming Section (Q21–Q30)
+INSERT INTO Choices (question_id, choice_text, is_correct) VALUES
+-- Q21: Java println
 (21, '54', FALSE),
 (21, '234', TRUE),
 (21, 'Error', FALSE),
-(21, '23', FALSE);
+(21, '23', FALSE),
+
+-- Q22: Not language
+(22, 'HTML', TRUE),
+(22, 'Python', FALSE),
+(22, 'Java', FALSE),
+(22, 'C++', FALSE),
+
+-- Q23: C struct ptr
+(23, '->', TRUE),
+(23, '.', FALSE),
+(23, '*', FALSE),
+(23, '&', FALSE),
+
+-- Q24: FIFO
+(24, 'Queue', TRUE),
+(24, 'Stack', FALSE),
+(24, 'Heap', FALSE),
+(24, 'Tree', FALSE),
+
+-- Q25: Sorting O(n log n)
+(25, 'Merge Sort', TRUE),
+(25, 'Bubble Sort', FALSE),
+(25, 'Insertion Sort', FALSE),
+(25, 'Selection Sort', FALSE),
+
+-- Q26: Python 5/2
+(26, '2.5', TRUE),
+(26, '2', FALSE),
+(26, '3', FALSE),
+(26, '5', FALSE),
+
+-- Q27: Java inheritance
+(27, 'extends', TRUE),
+(27, 'implements', FALSE),
+(27, 'inherit', FALSE),
+(27, 'super', FALSE),
+
+-- Q28: Mother language
+(28, 'C', TRUE),
+(28, 'Java', FALSE),
+(28, 'Pascal', FALSE),
+(28, 'Python', FALSE),
+
+-- Q29: JS strict eq
+(29, '===', TRUE),
+(29, '==', FALSE),
+(29, '=', FALSE),
+(29, '!==', FALSE),
+
+-- Q30: Binary search
+(30, 'O(log n)', TRUE),
+(30, 'O(n)', FALSE),
+(30, 'O(n log n)', FALSE),
+(30, 'O(n^2)', FALSE);
+
+-- Database Section (Q31–Q40)
+INSERT INTO Choices (question_id, choice_text, is_correct) VALUES
+-- Q31: Remove table
+(31, 'DROP', TRUE),
+(31, 'DELETE', FALSE),
+(31, 'REMOVE', FALSE),
+(31, 'TRUNCATE', FALSE),
+
+-- Q32: Transitive dep
+(32, '3NF', TRUE),
+(32, '1NF', FALSE),
+(32, '2NF', FALSE),
+(32, 'BCNF', FALSE),
+
+-- Q33: MySQL port
+(33, '3306', TRUE),
+(33, '1521', FALSE),
+(33, '1433', FALSE),
+(33, '8080', FALSE),
+
+-- Q34: SQL filter
+(34, 'WHERE', TRUE),
+(34, 'HAVING', FALSE),
+(34, 'GROUP BY', FALSE),
+(34, 'ORDER BY', FALSE),
+
+-- Q35: ACID
+(35, 'Atomicity, Consistency, Isolation, Durability', TRUE),
+(35, 'Accuracy, Consistency, Integrity, Durability', FALSE),
+(35, 'Atomicity, Clarity, Integrity, Dependability', FALSE),
+(35, 'None of these', FALSE),
+
+-- Q36: Join
+(36, 'INNER JOIN', TRUE),
+(36, 'LEFT JOIN', FALSE),
+(36, 'FULL JOIN', FALSE),
+(36, 'CROSS JOIN', FALSE),
+
+-- Q37: Change structure
+(37, 'ALTER', TRUE),
+(37, 'UPDATE', FALSE),
+(37, 'MODIFY', FALSE),
+(37, 'CHANGE', FALSE),
+
+-- Q38: Index type
+(38, 'B-Tree', TRUE),
+(38, 'HashMap', FALSE),
+(38, 'Array', FALSE),
+(38, 'Heap', FALSE),
+
+-- Q39: DELETE vs TRUNCATE
+(39, 'DELETE removes rows, TRUNCATE removes all quickly', TRUE),
+(39, 'Both same', FALSE),
+(39, 'DELETE faster', FALSE),
+(39, 'TRUNCATE logs each row', FALSE),
+
+-- Q40: Grant privs
+(40, 'GRANT', TRUE),
+(40, 'PERMIT', FALSE),
+(40, 'ALLOW', FALSE),
+(40, 'AUTHORIZE', FALSE);
+
+-- General Knowledge Section (Q41–Q50)
+INSERT INTO Choices (question_id, choice_text, is_correct) VALUES
+-- Q41: PM India
+(41, 'Narendra Modi', TRUE),
+(41, 'Rahul Gandhi', FALSE),
+(41, 'Amit Shah', FALSE),
+(41, 'Manmohan Singh', FALSE),
+
+-- Q42: Red Planet
+(42, 'Mars', TRUE),
+(42, 'Venus', FALSE),
+(42, 'Jupiter', FALSE),
+(42, 'Saturn', FALSE),
+
+-- Q43: UN HQ
+(43, 'New York', TRUE),
+(43, 'Geneva', FALSE),
+(43, 'Paris', FALSE),
+(43, 'London', FALSE),
+
+-- Q44: Largest ocean
+(44, 'Pacific Ocean', TRUE),
+(44, 'Atlantic Ocean', FALSE),
+(44, 'Indian Ocean', FALSE),
+(44, 'Arctic Ocean', FALSE),
+
+-- Q45: Independence year
+(45, '1947', TRUE),
+(45, '1950', FALSE),
+(45, '1945', FALSE),
+(45, '1937', FALSE),
+
+-- Q46: National animal
+(46, 'Tiger', TRUE),
+(46, 'Lion', FALSE),
+(46, 'Elephant', FALSE),
+(46, 'Peacock', FALSE),
+
+-- Q47: Light bulb
+(47, 'Thomas Edison', TRUE),
+(47, 'Nikola Tesla', FALSE),
+(47, 'James Watt', FALSE),
+(47, 'Alexander Graham Bell', FALSE),
+
+-- Q48: 2024 Olympics
+(48, 'Paris', TRUE),
+(48, 'Tokyo', FALSE),
+(48, 'Los Angeles', FALSE),
+(48, 'London', FALSE),
+
+-- Q49: Smallest continent
+(49, 'Australia', TRUE),
+(49, 'Europe', FALSE),
+(49, 'Antarctica', FALSE),
+(49, 'South America', FALSE),
+
+-- Q50: Currency Japan
+(50, 'Yen', TRUE),
+(50, 'Won', FALSE),
+(50, 'Dollar', FALSE),
+(50, 'Rupee', FALSE);
+
 
