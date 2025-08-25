@@ -9,5 +9,4 @@ import lombok.*;
 @AllArgsConstructor
 public class ExamStatusUpdateDto {
     private String status;
-    private String startedAt;
 }

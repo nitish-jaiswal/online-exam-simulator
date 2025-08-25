@@ -30,7 +30,7 @@ const ExamDropdown = ({ onSelectExam }) => {
     <div>
       {loading && <p>Loading exams...</p>}
       {error && <p>{error}</p>}
-      <select onChange={handleExamChange} disabled={loading} className="h-11 px-3 border border-cyan-300 rounded-lg shadow-sm focus:ring-2 focus:ring-cyan-400">
+      <select onChange={handleExamChange} disabled={loading}>
         <option value="">Select an Exam</option>
         {exams.map((exam) => (
           <option key={exam.examId} value={exam.examName}>

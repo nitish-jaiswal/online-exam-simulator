@@ -149,45 +149,24 @@ function CandidateExams() {
                 </div>
 
                 <div className="flex xl:justify-end">
-                            <button
-            onClick={async () => {
-              try {
-                const resp = await fetch(`http://localhost:8080/${exam.candidateExamId}/exam`, {
-                  method: "PUT",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({
-                    status: "Started",
-                    startedAt: new Date().toISOString(),   // send timestamp
-                  }),
-                });
-              
-                if (!resp.ok) {
-                  throw new Error(`Failed to update exam status: ${resp.status}`);
-                }
-              
-                // Only set activeExamId if backend update succeeds
-                setActiveExamId(exam.candidateExamId);
-              } catch (err) {
-                console.error("Error starting exam:", err);
-                alert("Failed to start exam. Please try again.");
-              }
-            }}
-            disabled={!withinWindow}
-            className={`px-4 py-2 rounded-md font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-400
-              ${
-                withinWindow
-                  ? "bg-cyan-600 hover:bg-cyan-700 text-white"
-                  : "bg-cyan-600 text-white opacity-60 cursor-not-allowed blur-[0.5px]"
-              }`}
-            title={
-              withinWindow
-                ? "Start your exam"
-                : "Enabled only during the scheduled time window"
-            }
-          >
-            Attempt test
-          </button>
-
+                  <button
+                    onClick={() => setActiveExamId(exam.candidateExamId)}
+                    disabled={!withinWindow}
+                    className={`px-4 py-2 rounded-md font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-400
+                    ${
+                      withinWindow
+                        ? "bg-cyan-600 hover:bg-cyan-700 text-white"
+                        : "bg-cyan-600 text-white opacity-60 cursor-not-allowed blur-[0.5px]"
+                    }
+                  `}
+                    title={
+                      withinWindow
+                        ? "Start your exam"
+                        : "Enabled only during the scheduled time window"
+                    }
+                  >
+                    Attempt test
+                  </button>
                 </div>
               </div>
 
