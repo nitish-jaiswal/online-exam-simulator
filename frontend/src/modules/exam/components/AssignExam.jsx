@@ -72,9 +72,12 @@ function AssignExam({ examId: examIdProp }) {
 
     try {
       setAssigning(true);
-      const resp = await fetch('http://localhost:8081/api/v1/exams/assign', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      const resp = await fetch("http://localhost:8081/api/v1/exams/assign", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
           candidateId: selectedCandidateId,
           examId: chosenExamId,
