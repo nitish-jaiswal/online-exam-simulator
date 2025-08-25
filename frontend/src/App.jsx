@@ -48,10 +48,25 @@ function NavBar() {
   );
 }
 
+function Footer() {
+  return (
+    <footer className="h-14 flex items-center justify-center bg-white border-t border-gray-200 text-l font-semibold text-gray-600">
+      <p>
+        © {new Date().getFullYear()} Powered by SMART.
+      </p>
+    </footer>
+  );
+}
+
+
+
 export default function App() {
   return (
     <BrowserRouter>
+      <div className="flex flex-col min-h-screen">
       <NavBar />
+
+      <main className="flex-grow">
 
       <Routes>
         {/* Landing: Welcome Page */}
@@ -80,6 +95,9 @@ export default function App() {
         {/* Optional fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </main>
+      <Footer />
+      </div>
     </BrowserRouter>
   );
 }
