@@ -49,7 +49,7 @@ public class CandidateService {
             return new LoginResponse("Invalid email or password", null);
         }
 
-        String token = jwtUtil.generateToken(candidate.getEmail());
+        String token = jwtUtil.generateToken(candidate.getEmail(),candidate.getCandidateId());
 
         return new LoginResponse("Login successful", token) ;
     }

@@ -21,7 +21,7 @@ const AdminRegister = () => {
     setMessage("");
 
     try {
-      const res = await fetch("http://localhost:8082/admin/register", {
+      const res = await fetch("http://localhost:8081/admin/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

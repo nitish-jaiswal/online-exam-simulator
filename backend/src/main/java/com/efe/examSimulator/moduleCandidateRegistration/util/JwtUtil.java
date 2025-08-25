@@ -12,9 +12,11 @@ public class JwtUtil {
     private static final Key key = Keys.secretKeyFor(SignatureAlgorithm.HS256);
     private static final long EXPIRATION_TIME = 1000 * 60 * 60; // 1 hour
 
-    public static String generateToken(String email) {
+    public static String generateToken(String email, Long candidateId) {
         return Jwts.builder()
+                .claim("candidateId", candidateId)
                 .setSubject(email)
+                .claim("candidateId",candidateId)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + EXPIRATION_TIME))
                 .signWith(key)
