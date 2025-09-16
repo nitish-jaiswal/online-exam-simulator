@@ -19,6 +19,7 @@ function AssignExam({ examId: examIdProp }) {
     async function load() {
       setLoading(true);
       setLoadError("");
+      //
       try {
         const resp = await fetch("http://localhost:8080/api/v1/candidates", {
           method: "GET",

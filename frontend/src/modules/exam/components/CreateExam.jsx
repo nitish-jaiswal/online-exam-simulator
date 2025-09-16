@@ -117,7 +117,7 @@ function CreateExam() {
 
     try {
       setSubmitting(true);
-      const resp = await fetch("http://localhost:8080/exam/create", {
+      const resp = await fetch("http://localhost:8081/exam/create", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
